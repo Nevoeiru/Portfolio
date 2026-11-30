@@ -5,17 +5,18 @@
   right: 0;
   z-index: var(--z-header);
   height: var(--header-height);
-  background-color: var(--color-header-bg);
-  color: var(--color-header-text);
+  background-color: rgba(8, 13, 18, 0.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border-subtle);
   transition: background-color var(--transition-base),
-    color var(--transition-base),
+    border-color var(--transition-base),
     box-shadow var(--transition-base);
 }
 
 .site-header--scrolled {
-  background-color: var(--color-header-scrolled-bg);
-  color: var(--color-header-scrolled-text);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+  background-color: rgba(8, 13, 18, 0.92);
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
 }
 
 .site-header__inner {
@@ -24,8 +25,6 @@
   justify-content: space-between;
   gap: var(--space-4);
   height: 100%;
-  max-width: 100%;
-  padding-inline: var(--space-6);
 }
 
 .site-header__left {
@@ -40,61 +39,71 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-full);
-  color: inherit;
-  transition: background-color var(--transition-fast);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
 }
 
 .site-header__menu-btn:hover {
-  background-color: rgba(128, 128, 128, 0.14);
+  border-color: var(--color-accent);
 }
 
 .site-header__brand {
-  font-size: 1.25rem;
-  font-weight: 300;
-  line-height: 1.333;
-  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
   white-space: nowrap;
 }
 
-.site-header__right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
+.site-header__brand-name {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.site-header__brand-tag {
+  font-family: var(--font-script);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
 }
 
 .site-header__nav-list {
   display: flex;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-1);
 }
 
 .site-header__nav-link {
   display: inline-block;
-  padding-block: var(--space-2);
-  color: var(--color-header-nav);
-  font-size: 1rem;
-  font-weight: 300;
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
   white-space: nowrap;
-  transition: color var(--transition-fast);
+  transition: color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .site-header__nav-link:hover {
-  color: var(--color-header-text);
+  color: var(--color-text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .site-header__nav-link--active {
-  color: var(--color-header-text);
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
   font-weight: 700;
 }
 
-.site-header--scrolled .site-header__nav-link {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.site-header--scrolled .site-header__nav-link:hover,
-.site-header--scrolled .site-header__nav-link--active {
-  color: var(--color-header-scrolled-accent);
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
 }
 
 .site-header__search-btn {
@@ -103,35 +112,58 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-full);
-  color: var(--color-header-nav);
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .site-header__search-btn:hover {
-  background-color: rgba(128, 128, 128, 0.14);
-  color: var(--color-header-text);
+  border-color: var(--color-accent);
+  color: var(--color-text-primary);
 }
 
-.site-header--scrolled .site-header__search-btn {
-  color: rgba(255, 255, 255, 0.85);
+.site-header__contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition: filter var(--transition-fast), transform var(--transition-fast);
 }
 
-.site-header--scrolled .site-header__search-btn:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: var(--color-header-scrolled-text);
+.site-header__contact-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 
 @media (max-width: 960px) {
-  .site-header__inner {
-    padding-inline: var(--space-4);
-  }
-
   .site-header__menu-btn {
     display: inline-flex;
   }
 
   .site-header__nav {
     display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header__brand-tag {
+    display: none;
+  }
+
+  .site-header__contact-btn span {
+    display: none;
+  }
+
+  .site-header__contact-btn {
+    padding: var(--space-2);
+    width: 36px;
+    height: 36px;
+    justify-content: center;
   }
 }

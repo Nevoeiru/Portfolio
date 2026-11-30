@@ -1,0 +1,99 @@
+.model-card {
+  contain: layout style;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  overflow: hidden;
+  text-align: left;
+  transition: border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.model-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.model-card__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-bg-deep);
+  border-bottom: 1px solid var(--color-border-subtle);
+  overflow: hidden;
+}
+
+.model-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.model-card:hover .model-card__image {
+  transform: scale(1.03);
+}
+
+.model-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 13, 18, 0.45) 0%,
+    transparent 45%,
+    rgba(8, 13, 18, 0.4) 100%
+  );
+}
+
+.model-card__badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  padding: 3px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: rgba(8, 13, 18, 0.82);
+  color: var(--color-accent);
+  font-family: var(--font-script);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.model-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.model-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.model-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.model-card__cta {
+  font-family: var(--font-script);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.model-card__subtitle {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-text-secondary);
+}

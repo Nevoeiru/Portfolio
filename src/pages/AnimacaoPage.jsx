@@ -3,10 +3,10 @@ import {
   ANIMACAO_HEADING,
   ANIMACAO_PROJECTS,
 } from '@data';
-import { CtaButton, VideoProjectRow } from '@components/ui';
+import { CtaButton, VideoCard } from '@components/ui';
 import './AnimacaoPage.css';
 
-export function AnimacaoPage({ onNavigate }) {
+export function AnimacaoPage({ onNavigate, onSelectVideo }) {
   const projects = ANIMACAO_PROJECTS ?? [];
 
   return (
@@ -15,17 +15,34 @@ export function AnimacaoPage({ onNavigate }) {
         className="animacao-page__hero"
         aria-labelledby="animacao-page-title"
       >
-        <div className="portfolio-container">
-          <h1 id="animacao-page-title" className="animacao-page__title">
-            {ANIMACAO_HEADING}
-          </h1>
+        <div className="portfolio-container animacao-page__head">
+          <div>
+            <span className="script-slugline">
+              INT. MESA DE LUZ — ANIMAÇÃO
+            </span>
+            <h1 id="animacao-page-title" className="animacao-page__title">
+              {ANIMACAO_HEADING}
+            </h1>
+          </div>
+          <span className="animacao-page__count">
+            {String(projects.length).padStart(2, '0')} PROJETOS
+          </span>
         </div>
       </section>
 
       <section className="animacao-page__list" aria-label="Projetos de animação">
-        <div className="portfolio-container animacao-page__rows">
+        <div className="portfolio-container animacao-page__grid">
           {projects.map((project) => (
-            <VideoProjectRow key={project.id} project={project} />
+            <VideoCard
+              key={project.id}
+              project={project}
+              badgeText={
+                project.orientation === 'portrait'
+                  ? '9:16 VERTICAL'
+                  : 'ANIMAÇÃO'
+              }
+              onSelect={(selected) => onSelectVideo?.(selected, 'ANIMAÇÃO')}
+            />
           ))}
         </div>
       </section>

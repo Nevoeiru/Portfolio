@@ -5,11 +5,12 @@ export function CtaButton({
   label = '',
   to = '/',
   onNavigate,
-  fullWidth = false,
+  variant = 'primary',
 }) {
-  const className = fullWidth
-    ? 'cta-button cta-button--full'
-    : 'cta-button';
+  const className =
+    variant === 'ghost'
+      ? 'cta-button cta-button--ghost'
+      : 'cta-button cta-button--primary';
 
   return (
     <NavLink to={to} onNavigate={onNavigate} className={className}>

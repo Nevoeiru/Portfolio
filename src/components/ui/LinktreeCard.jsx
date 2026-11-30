@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from '@icons';
 import './LinktreeCard.css';
 
 export function LinktreeCard({ linktree = {} }) {
@@ -25,7 +26,10 @@ export function LinktreeCard({ linktree = {} }) {
         </div>
       ) : null}
       <div className="linktree-card__body">
-        <span className="linktree-card__title">{title}</span>
+        <div className="linktree-card__top">
+          <span className="linktree-card__title">{title}</span>
+          <ExternalLinkIcon size={15} className="linktree-card__icon" />
+        </div>
         {description ? (
           <span className="linktree-card__description">{description}</span>
         ) : null}

@@ -1,33 +1,20 @@
 export const SITE_BRAND = 'Igor A. Silva';
+export const SITE_SUBBRAND = '// NEVOEIRO';
 
 export const NAV_ITEMS = [
   {
     id: 'home',
-    label: 'Página inicial',
+    label: 'Início',
     path: '/',
     pageTitle: 'Igor A. Silva',
     aliases: ['/pagina-inicial', '/página-inicial'],
   },
   {
-    id: 'sobre',
-    label: 'Sobre',
-    path: '/sobre',
-    pageTitle: 'Igor A. Silva - Sobre',
-    aliases: [],
-  },
-  {
-    id: 'curtas',
-    label: 'Curtas',
-    path: '/curtas',
-    pageTitle: 'Igor A. Silva - Curtas',
-    aliases: [],
-  },
-  {
-    id: 'edicao',
-    label: 'Edição',
-    path: '/edicao',
-    pageTitle: 'Igor A. Silva - Edição',
-    aliases: ['/edição'],
+    id: 'audiovisual',
+    label: 'Audiovisual',
+    path: '/audiovisual',
+    pageTitle: 'Igor A. Silva - Audiovisual',
+    aliases: ['/curtas', '/edicao', '/edição'],
   },
   {
     id: 'ilustracao',
@@ -50,11 +37,42 @@ export const NAV_ITEMS = [
     pageTitle: 'Igor A. Silva - Modelagem 3D',
     aliases: [],
   },
+  {
+    id: 'sobre',
+    label: 'Sobre',
+    path: '/sobre',
+    pageTitle: 'Igor A. Silva - Sobre',
+    aliases: [],
+  },
 ];
 
-export const CATEGORY_LINKS = [
-  { id: 'audiovisual', label: 'Audiovisual', to: '/curtas' },
-  { id: 'ilustracao', label: 'Ilustração', to: '/ilustracao' },
-  { id: 'animacao', label: 'Animação', to: '/animacao' },
-  { id: 'modelagem-3d', label: 'Modelagem 3D', to: '/modelagem-3d' },
+export const CATEGORY_CARDS = [
+  {
+    id: 'audiovisual',
+    label: 'Audiovisual',
+    count: '11 OBRAS',
+    to: '/audiovisual',
+    description: 'Curtas, direção de fotografia, edição e motion.',
+  },
+  {
+    id: 'ilustracao',
+    label: 'Ilustração',
+    count: '07 ARTES',
+    to: '/ilustracao',
+    description: 'Azariel Serafim, personagens originais e rabiscos.',
+  },
+  {
+    id: 'animacao',
+    label: 'Animação',
+    count: '04 OBRAS',
+    to: '/animacao',
+    description: 'Ykaros, stopmotion e técnicas de handmade.',
+  },
+  {
+    id: 'modelagem-3d',
+    label: 'Modelagem 3D',
+    count: '10 PROJETOS',
+    to: '/modelagem-3d',
+    description: 'Cenografia 1, arquitetura e modelagens experimentais.',
+  },
 ];

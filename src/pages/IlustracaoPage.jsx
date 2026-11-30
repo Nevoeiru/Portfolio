@@ -1,8 +1,14 @@
-import { ILUSTRACAO_DATA } from '@data';
+import { ILUSTRACAO_ALL_ITEMS, ILUSTRACAO_DATA } from '@data';
+import { MaximizeIcon } from '@icons';
 import { CtaButton } from '@components/ui';
 import './IlustracaoPage.css';
 
-export function IlustracaoPage({ onNavigate }) {
+function findArtworkIndex(id) {
+  const index = ILUSTRACAO_ALL_ITEMS.findIndex((item) => item.id === id);
+  return index >= 0 ? index : 0;
+}
+
+export function IlustracaoPage({ onNavigate, onSelectArtwork }) {
   const { heading, banner, azariel, sketchesHeading, sketches, cta } =
     ILUSTRACAO_DATA;
 
@@ -13,17 +19,35 @@ export function IlustracaoPage({ onNavigate }) {
         aria-labelledby="ilustracao-page-title"
       >
         <div className="portfolio-container ilustracao-page__hero-inner">
-          <h1 id="ilustracao-page-title" className="ilustracao-page__title">
-            {heading}
-          </h1>
+          <div className="ilustracao-page__head">
+            <div>
+              <span className="script-slugline">
+                INT. ATELIÊ DIGITAL — ILUSTRAÇÃO
+              </span>
+              <h1 id="ilustracao-page-title" className="ilustracao-page__title">
+                {heading}
+              </h1>
+            </div>
+            <span className="ilustracao-page__count">
+              07 ARTES · CLIQUE PARA AMPLIAR
+            </span>
+          </div>
 
-          <div className="ilustracao-page__banner-wrap">
+          <button
+            type="button"
+            className="ilustracao-page__artwork-btn ilustracao-page__banner-wrap"
+            onClick={() => onSelectArtwork?.(findArtworkIndex(banner.id))}
+            aria-label={`Ampliar ${banner.title}`}
+          >
             <img
               src={banner.src}
               alt={banner.alt}
               className="ilustracao-page__banner"
             />
-          </div>
+            <span className="ilustracao-page__zoom-badge" aria-hidden="true">
+              <MaximizeIcon size={16} />
+            </span>
+          </button>
         </div>
       </section>
 
@@ -31,33 +55,58 @@ export function IlustracaoPage({ onNavigate }) {
         className="ilustracao-page__azariel"
         aria-labelledby="ilustracao-azariel-title"
       >
-        <div className="portfolio-container ilustracao-page__azariel-grid">
-          <div className="ilustracao-page__azariel-primary">
-            <h2
-              id="ilustracao-azariel-title"
-              className="ilustracao-page__subheading"
+        <div className="portfolio-container ilustracao-page__azariel-inner">
+          <h2
+            id="ilustracao-azariel-title"
+            className="ilustracao-page__subheading"
+          >
+            {azariel.heading}
+          </h2>
+
+          <div className="ilustracao-page__azariel-grid">
+            <button
+              type="button"
+              className="ilustracao-page__artwork-btn"
+              onClick={() =>
+                onSelectArtwork?.(findArtworkIndex(azariel.primary.id))
+              }
+              aria-label={`Ampliar ${azariel.primary.title}`}
             >
-              {azariel.heading}
-            </h2>
-
-            <img
-              src={azariel.primary.src}
-              alt={azariel.primary.alt}
-              className="ilustracao-page__azariel-main-img"
-              loading="lazy"
-            />
-          </div>
-
-          <div className="ilustracao-page__azariel-secondary">
-            {(azariel.secondary ?? []).map((item) => (
               <img
-                key={item.src}
-                src={item.src}
-                alt={item.alt}
-                className="ilustracao-page__azariel-side-img"
+                src={azariel.primary.src}
+                alt={azariel.primary.alt}
+                className="ilustracao-page__azariel-main-img"
                 loading="lazy"
               />
-            ))}
+              <span className="ilustracao-page__zoom-badge" aria-hidden="true">
+                <MaximizeIcon size={16} />
+              </span>
+            </button>
+
+            <div className="ilustracao-page__azariel-secondary">
+              {(azariel.secondary ?? []).map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="ilustracao-page__artwork-btn"
+                  onClick={() => onSelectArtwork?.(findArtworkIndex(item.id))}
+                  aria-label={`Ampliar ${item.title}`}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="ilustracao-page__azariel-side-img"
+                    loading="lazy"
+                  />
+                  <span
+                    className="ilustracao-page__zoom-badge"
+                    aria-hidden="true"
+                  >
+                    <MaximizeIcon size={16} />
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -76,14 +125,23 @@ export function IlustracaoPage({ onNavigate }) {
 
           <div className="ilustracao-page__sketches-grid">
             {(sketches ?? []).map((sketch) => (
-              <div key={sketch.src} className="ilustracao-page__sketch-card">
+              <button
+                key={sketch.id}
+                type="button"
+                className="ilustracao-page__artwork-btn"
+                onClick={() => onSelectArtwork?.(findArtworkIndex(sketch.id))}
+                aria-label={`Ampliar ${sketch.title}`}
+              >
                 <img
                   src={sketch.src}
                   alt={sketch.alt}
                   className="ilustracao-page__sketch-img"
                   loading="lazy"
                 />
-              </div>
+                <span className="ilustracao-page__zoom-badge" aria-hidden="true">
+                  <MaximizeIcon size={16} />
+                </span>
+              </button>
             ))}
           </div>
         </div>

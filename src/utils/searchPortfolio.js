@@ -1,7 +1,6 @@
 import {
   ANIMACAO_PROJECTS,
-  CURTAS_PROJECTS,
-  EDICAO_PROJECTS,
+  AUDIOVISUAL_PROJECTS,
   HOME_HERO,
   ILUSTRACAO_DATA,
   MODELAGEM_PROJECTS,
@@ -18,12 +17,12 @@ function normalizeText(value = '') {
 }
 
 function buildSearchIndex() {
-  const entries = [
+  return [
     {
       id: 'home-intro',
-      pageLabel: 'Página inicial',
+      pageLabel: 'Início',
       path: '/',
-      title: HOME_HERO.lines.join(' '),
+      title: `${HOME_HERO.title} ${HOME_HERO.subtitle}`,
       snippet: SELECTED_WORKS.map((item) => item.caption).join(' · '),
     },
     {
@@ -33,17 +32,10 @@ function buildSearchIndex() {
       title: SOBRE_DATA.bioHeading,
       snippet: SOBRE_DATA.paragraphs.join(' '),
     },
-    ...CURTAS_PROJECTS.map((project) => ({
-      id: `curtas-${project.id}`,
-      pageLabel: 'Curtas',
-      path: '/curtas',
-      title: project.title,
-      snippet: (project.roles ?? []).join(', '),
-    })),
-    ...EDICAO_PROJECTS.map((project) => ({
-      id: `edicao-${project.id}`,
-      pageLabel: 'Edição',
-      path: '/edicao',
+    ...AUDIOVISUAL_PROJECTS.map((project) => ({
+      id: `audiovisual-${project.id}`,
+      pageLabel: 'Audiovisual',
+      path: '/audiovisual',
       title: project.title,
       snippet: [project.subtitle, ...(project.roles ?? [])]
         .filter(Boolean)
@@ -73,8 +65,6 @@ function buildSearchIndex() {
         .join(' · '),
     })),
   ];
-
-  return entries;
 }
 
 const SEARCH_INDEX = buildSearchIndex();

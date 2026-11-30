@@ -10,10 +10,20 @@ export function resolveRoutePath(pathname = '/') {
 
   const normalized = decoded.length > 1 ? decoded.replace(/\/+$/, '') : '/';
 
+  let initialFilter = 'todos';
+  if (normalized === '/curtas') {
+    initialFilter = 'curtas';
+  } else if (normalized === '/edicao' || normalized === '/edição') {
+    initialFilter = 'edicao';
+  }
+
   const matched = NAV_ITEMS.find(
     (item) =>
       item.path === normalized || (item.aliases ?? []).includes(normalized)
   );
 
-  return matched ?? NAV_ITEMS[0];
+  return {
+    route: matched ?? NAV_ITEMS[0],
+    initialFilter,
+  };
 }

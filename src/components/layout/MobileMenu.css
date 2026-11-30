@@ -8,17 +8,19 @@
 .mobile-menu__backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.45);
+  background-color: rgba(4, 7, 10, 0.78);
+  backdrop-filter: blur(6px);
 }
 
 .mobile-menu__drawer {
   position: relative;
   z-index: 1;
-  width: min(82vw, 290px);
+  width: min(82vw, 300px);
   height: 100%;
+  border-right: 1px solid var(--color-border);
   background-color: var(--color-surface);
   color: var(--color-text-primary);
-  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
 }
@@ -29,12 +31,15 @@
   justify-content: space-between;
   height: var(--header-height);
   padding-inline: var(--space-4);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .mobile-menu__brand {
-  font-size: 1.125rem;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--color-text-primary);
 }
 
@@ -42,42 +47,46 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-full);
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
   color: var(--color-text-secondary);
 }
 
 .mobile-menu__close-btn:hover {
-  background-color: var(--color-surface-muted);
+  border-color: var(--color-accent);
   color: var(--color-text-primary);
 }
 
 .mobile-menu__nav {
-  padding: var(--space-3) 0;
+  padding: var(--space-3);
   overflow-y: auto;
 }
 
 .mobile-menu__list {
   display: flex;
   flex-direction: column;
+  gap: var(--space-1);
 }
 
 .mobile-menu__link {
   display: block;
-  padding: var(--space-3) var(--space-6);
-  font-size: 1rem;
-  font-weight: 300;
-  color: var(--color-text-primary);
-  transition: background-color var(--transition-fast);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .mobile-menu__link:hover {
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text-primary);
 }
 
 .mobile-menu__link--active {
   font-weight: 700;
-  color: var(--color-heading);
-  background-color: rgba(34, 110, 147, 0.08);
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
 }

@@ -6,7 +6,7 @@ export function usePathname() {
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
 
-  const activeRoute = resolveRoutePath(pathname);
+  const { route: activeRoute, initialFilter } = resolveRoutePath(pathname);
 
   useEffect(() => {
     document.title = activeRoute.pageTitle;
@@ -24,17 +24,18 @@ export function usePathname() {
   }, []);
 
   const navigate = useCallback((to = '/') => {
-    const targetRoute = resolveRoutePath(to);
+    const { route: targetRoute } = resolveRoutePath(to);
     if (window.location.pathname !== targetRoute.path) {
       window.history.pushState(null, '', targetRoute.path);
     }
-    setPathname(targetRoute.path);
+    setPathname(to);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   return {
     pathname: activeRoute.path,
     activeRoute,
+    initialFilter,
     navigate,
   };
 }
