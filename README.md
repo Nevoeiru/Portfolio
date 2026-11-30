@@ -15,11 +15,13 @@ npm run lint     # Executa o ESLint em todo o projeto
 
 ## Filosofia de Arquitetura
 
-- **Modularidade estrita:** 1 componente, hook, utilitário ou ícone por arquivo.
-- **Arquivos enxutos:** preferência por submódulos pequenos e especializados (abaixo de 500 linhas).
-- **CSS modular puro (sem Tailwind):** tokens em `src/styles/variables.css`, base em `reset.css`/`global.css` e um `.css` dedicado por componente ou seção.
-- **Ícones lineart:** SVGs individuais em `src/components/icons/` com traço fino (`fill="none"`, `stroke="currentColor"`), sem estrelas de 4 pontas.
-- **Dados desacoplados:** conteúdo separado da camada visual em `src/data/`.
+As regras completas e o checklist pré-entrega estão documentados em [`docs/DIRETRIZES_DESENVOLVIMENTO.md`](./docs/DIRETRIZES_DESENVOLVIMENTO.md) (e resumidos em [`AGENTS.md`](./AGENTS.md)):
+
+- **Modularidade estrita:** 1 componente, hook, utilitário ou ícone por arquivo, exportados via `index.js` com extensões explícitas.
+- **Arquivos enxutos:** limite máximo de 500 linhas por arquivo, com preferência por submódulos pequenos e especializados.
+- **CSS modular puro (sem Tailwind):** tokens em `src/styles/variables.css`, um `.css` dedicado por componente/seção e classes sempre com namespace contextual (sem classes genéricas como `.container`, `.title`, `.card`, `.btn`).
+- **Ícones lineart:** SVGs individuais em `src/components/icons/` com traço fino (`fill="none"`, `stroke="currentColor"`, `strokeWidth` entre `1.8` e `2`), sem estrelas de 4 pontas.
+- **Dados desacoplados:** conteúdo em português (`pt-BR`) separado da camada visual em `src/data/`.
 
 ## Aliases Configurados (`vite.config.js` e `jsconfig.json`)
 

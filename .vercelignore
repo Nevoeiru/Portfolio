@@ -2,5 +2,7 @@
 .github
 .vscode
 .idea
+docs
+AGENTS.md
 README.md
 .editorconfig

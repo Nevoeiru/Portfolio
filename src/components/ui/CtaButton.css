@@ -1,0 +1,24 @@
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 360px);
+  min-height: 46px;
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  text-align: center;
+  transition: background-color var(--transition-fast);
+}
+
+.cta-button:hover {
+  background-color: var(--color-button-hover);
+}
+
+.cta-button--full {
+  width: 100%;
+}

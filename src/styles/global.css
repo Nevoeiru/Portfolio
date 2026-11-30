@@ -4,24 +4,30 @@ body {
   color: var(--color-text-primary);
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.6;
+  line-height: 1.6667;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: var(--color-accent-soft);
-  color: var(--color-accent);
+  background-color: rgba(34, 110, 147, 0.16);
+  color: var(--color-text-primary);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-heading);
+  outline-offset: 2px;
 }
 
-.container {
+.portfolio-container {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .portfolio-container {
+    padding-inline: var(--space-4);
+  }
 }

@@ -1,0 +1,119 @@
+.ilustracao-page {
+  contain: layout style;
+  padding-bottom: var(--space-16);
+}
+
+.ilustracao-page__hero {
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-8);
+}
+
+.ilustracao-page__hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.ilustracao-page__title {
+  color: var(--color-heading);
+  font-size: var(--text-3xl);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.ilustracao-page__banner-wrap {
+  width: 100%;
+}
+
+.ilustracao-page__banner {
+  width: 100%;
+  height: auto;
+}
+
+.ilustracao-page__azariel {
+  padding-block: var(--space-8);
+}
+
+.ilustracao-page__azariel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.ilustracao-page__azariel-primary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.ilustracao-page__subheading {
+  color: var(--color-text-primary);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.ilustracao-page__azariel-main-img {
+  width: 100%;
+  height: auto;
+}
+
+.ilustracao-page__azariel-secondary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.ilustracao-page__azariel-side-img {
+  width: 100%;
+  height: auto;
+}
+
+.ilustracao-page__sketches {
+  padding-top: var(--space-10);
+}
+
+.ilustracao-page__sketches-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.ilustracao-page__sketches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.ilustracao-page__sketch-card {
+  width: 100%;
+}
+
+.ilustracao-page__sketch-img {
+  width: 100%;
+  height: auto;
+}
+
+.ilustracao-page__cta {
+  padding-top: var(--space-12);
+}
+
+.ilustracao-page__cta-inner {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .ilustracao-page__azariel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ilustracao-page__sketches-grid {
+    grid-template-columns: 1fr;
+  }
+}

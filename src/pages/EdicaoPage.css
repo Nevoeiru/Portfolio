@@ -1,0 +1,23 @@
+.edicao-page {
+  contain: layout style;
+  padding-bottom: var(--space-16);
+}
+
+.edicao-page__hero {
+  padding-block: var(--space-16);
+}
+
+.edicao-page__title {
+  color: var(--color-heading);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.edicao-page__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
