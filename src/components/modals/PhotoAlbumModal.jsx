@@ -5,6 +5,7 @@ import {
   CloseIcon,
   ExternalLinkIcon,
 } from '@icons';
+import { parseInstagramCaption } from '@utils';
 import './PhotoAlbumModal.css';
 
 function formatAlbumDate(timestamp = '') {
@@ -69,14 +70,15 @@ export function PhotoAlbumModal({ album = null, onClose }) {
         ).padStart(2, '0')}`
       : 'FOTOGRAFIA';
   const dateLabel = formatAlbumDate(album?.timestamp);
-  const caption = album?.caption ?? '';
+  const { title, body, tags } = parseInstagramCaption(album?.caption ?? '');
+  const displayTitle = title || 'Registro fotográfico';
 
   return (
     <div
       className="photo-album-modal"
       role="dialog"
       aria-modal="true"
-      aria-label={caption || 'Visualizador de mini-álbum'}
+      aria-label={displayTitle}
     >
       <div className="photo-album-modal__backdrop" onClick={onClose} />
 
@@ -96,93 +98,113 @@ export function PhotoAlbumModal({ album = null, onClose }) {
         </div>
 
         <div className="photo-album-modal__body">
-          <div className="photo-album-modal__stage">
-            <img
-              src={currentSlide.src}
-              alt={caption || `Foto ${safeIndex + 1} do álbum`}
-              className="photo-album-modal__image"
-            />
+          <div className="photo-album-modal__visual">
+            <div className="photo-album-modal__stage">
+              <img
+                src={currentSlide.src}
+                alt={`${displayTitle} — foto ${safeIndex + 1} de ${total}`}
+                className="photo-album-modal__image"
+              />
+
+              {total > 1 ? (
+                <>
+                  <button
+                    type="button"
+                    className="photo-album-modal__arrow photo-album-modal__arrow--prev"
+                    onClick={() =>
+                      setSlideIndex((prev) => (prev - 1 + total) % total)
+                    }
+                    aria-label="Foto anterior"
+                    title="Anterior (←)"
+                  >
+                    <ChevronLeftIcon size={22} />
+                  </button>
+
+                  <button
+                    type="button"
+                    className="photo-album-modal__arrow photo-album-modal__arrow--next"
+                    onClick={() => setSlideIndex((prev) => (prev + 1) % total)}
+                    aria-label="Próxima foto"
+                    title="Próxima (→)"
+                  >
+                    <ChevronRightIcon size={22} />
+                  </button>
+                </>
+              ) : null}
+            </div>
 
             {total > 1 ? (
-              <>
-                <button
-                  type="button"
-                  className="photo-album-modal__arrow photo-album-modal__arrow--prev"
-                  onClick={() =>
-                    setSlideIndex((prev) => (prev - 1 + total) % total)
-                  }
-                  aria-label="Foto anterior"
-                  title="Anterior (←)"
-                >
-                  <ChevronLeftIcon size={22} />
-                </button>
-
-                <button
-                  type="button"
-                  className="photo-album-modal__arrow photo-album-modal__arrow--next"
-                  onClick={() => setSlideIndex((prev) => (prev + 1) % total)}
-                  aria-label="Próxima foto"
-                  title="Próxima (→)"
-                >
-                  <ChevronRightIcon size={22} />
-                </button>
-              </>
+              <div
+                className="photo-album-modal__thumbs"
+                role="tablist"
+                aria-label="Fotos do mini-álbum"
+              >
+                {slides.map((slide, index) => (
+                  <button
+                    key={slide.id || slide.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === safeIndex}
+                    aria-label={`Foto ${index + 1} de ${total}`}
+                    className={
+                      index === safeIndex
+                        ? 'photo-album-modal__thumb photo-album-modal__thumb--active'
+                        : 'photo-album-modal__thumb'
+                    }
+                    onClick={() => setSlideIndex(index)}
+                  >
+                    <img
+                      src={slide.src}
+                      alt=""
+                      className="photo-album-modal__thumb-img"
+                    />
+                  </button>
+                ))}
+              </div>
             ) : null}
           </div>
 
-          {total > 1 ? (
-            <div
-              className="photo-album-modal__thumbs"
-              role="tablist"
-              aria-label="Fotos do mini-álbum"
-            >
-              {slides.map((slide, index) => (
-                <button
-                  key={slide.id || slide.src}
-                  type="button"
-                  role="tab"
-                  aria-selected={index === safeIndex}
-                  aria-label={`Foto ${index + 1} de ${total}`}
-                  className={
-                    index === safeIndex
-                      ? 'photo-album-modal__thumb photo-album-modal__thumb--active'
-                      : 'photo-album-modal__thumb'
-                  }
-                  onClick={() => setSlideIndex(index)}
-                >
-                  <img
-                    src={slide.src}
-                    alt=""
-                    className="photo-album-modal__thumb-img"
-                    loading="lazy"
-                  />
-                </button>
-              ))}
-            </div>
-          ) : null}
-
-          <div className="photo-album-modal__footer">
-            <div className="photo-album-modal__meta">
+          <aside className="photo-album-modal__sidebar">
+            <div className="photo-album-modal__meta-head">
               {dateLabel ? (
                 <span className="photo-album-modal__date">{dateLabel}</span>
               ) : null}
-              {caption ? (
-                <p className="photo-album-modal__caption">{caption}</p>
+              <h2 className="photo-album-modal__title">{displayTitle}</h2>
+            </div>
+
+            <div className="photo-album-modal__scroll-area">
+              {body ? (
+                <p className="photo-album-modal__caption">{body}</p>
+              ) : null}
+
+              {tags.length > 0 ? (
+                <div
+                  className="photo-album-modal__tags"
+                  aria-label="Tags da publicação"
+                >
+                  {tags.map((tag) => (
+                    <span key={tag} className="photo-album-modal__tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               ) : null}
             </div>
 
             {album?.permalink ? (
-              <a
-                href={album.permalink}
-                target="_blank"
-                rel="noreferrer"
-                className="photo-album-modal__permalink"
-              >
-                <span>Ver no Instagram</span>
-                <ExternalLinkIcon size={14} />
-              </a>
+              <div className="photo-album-modal__sidebar-foot">
+                <a
+                  href={album.permalink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="photo-album-modal__permalink"
+                >
+                  <span>Ver no Instagram</span>
+                  <ExternalLinkIcon size={14} />
+                </a>
+              </div>
             ) : null}
-          </div>
+          </aside>
         </div>
       </div>
     </div>

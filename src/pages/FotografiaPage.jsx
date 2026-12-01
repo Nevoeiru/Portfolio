@@ -1,12 +1,12 @@
 import { FOTOGRAFIA_DATA } from '@data';
 import { CameraIcon, ExternalLinkIcon, InstagramIcon } from '@icons';
-import { CtaButton, PhotoCard } from '@components/ui';
+import { PhotoCard } from '@components/ui';
 import { useInstagramFeed } from '@hooks';
 import './FotografiaPage.css';
 
 const SKELETON_SLOTS = [1, 2, 3, 4, 5, 6];
 
-export function FotografiaPage({ onNavigate, onSelectAlbum }) {
+export function FotografiaPage({ onSelectAlbum }) {
   const { items, configured, isLoading, error } = useInstagramFeed();
 
   return (
@@ -103,16 +103,6 @@ export function FotografiaPage({ onNavigate, onSelectAlbum }) {
               ))}
             </div>
           )}
-        </div>
-      </section>
-
-      <section className="fotografia-page__cta" aria-label="Próxima seção">
-        <div className="portfolio-container fotografia-page__cta-inner">
-          <CtaButton
-            label={FOTOGRAFIA_DATA.cta.label}
-            to={FOTOGRAFIA_DATA.cta.to}
-            onNavigate={onNavigate}
-          />
         </div>
       </section>
     </div>

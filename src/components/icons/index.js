@@ -22,3 +22,5 @@ export { XIcon } from './XIcon.jsx';
 export { TikTokIcon } from './TikTokIcon.jsx';
 export { CameraIcon } from './CameraIcon.jsx';
 export { LayersIcon } from './LayersIcon.jsx';
+export { ArrowUpIcon } from './ArrowUpIcon.jsx';
+export { PrinterIcon } from './PrinterIcon.jsx';

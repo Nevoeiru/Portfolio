@@ -6,7 +6,6 @@ import {
   HOME_HERO,
   ILUSTRACAO_DATA,
   MODELAGEM_PROJECTS,
-  RESUME_ACADEMIC_EXPERIENCE,
   RESUME_AWARDS,
   RESUME_EDUCATION,
   RESUME_EXPERIENCE,
@@ -34,47 +33,12 @@ function buildSearchIndex() {
       snippet: SELECTED_WORKS.map((item) => item.caption).join(' · '),
     },
     {
-      id: 'sobre-bio',
-      pageLabel: 'Sobre',
-      path: '/sobre',
-      title: `${RESUME_PROFILE.fullName} — ${RESUME_PROFILE.role}`,
-      snippet: `${RESUME_PROFILE.objective} ${SOBRE_DATA.paragraphs.join(' ')}`,
+      id: 'fotografia-galeria',
+      pageLabel: 'Fotografia',
+      path: '/fotografia',
+      title: `${FOTOGRAFIA_DATA.heading} (${FOTOGRAFIA_DATA.instagramHandle})`,
+      snippet: FOTOGRAFIA_DATA.description,
     },
-    {
-      id: 'sobre-formacao',
-      pageLabel: 'Sobre · Formação',
-      path: '/sobre',
-      title: RESUME_EDUCATION.institution,
-      snippet: `${RESUME_EDUCATION.degree} · ${RESUME_EDUCATION.expectedGraduation}`,
-    },
-    ...RESUME_SKILLS.map((group) => ({
-      id: `sobre-skill-${group.id}`,
-      pageLabel: 'Sobre · Conhecimentos',
-      path: '/sobre',
-      title: group.category,
-      snippet: (group.items ?? []).join(' · '),
-    })),
-    ...RESUME_AWARDS.map((award) => ({
-      id: `sobre-award-${award.id}`,
-      pageLabel: 'Sobre · Premiações',
-      path: '/sobre',
-      title: award.title,
-      snippet: `${award.organization} · ${award.year}`,
-    })),
-    ...RESUME_ACADEMIC_EXPERIENCE.map((item) => ({
-      id: `sobre-acad-${item.id}`,
-      pageLabel: 'Sobre · Acadêmico',
-      path: '/sobre',
-      title: item.title,
-      snippet: `${item.institution} · ${item.period}`,
-    })),
-    ...RESUME_EXPERIENCE.map((exp) => ({
-      id: `sobre-exp-${exp.id}`,
-      pageLabel: 'Sobre · Experiência',
-      path: '/sobre',
-      title: `${exp.company} — ${exp.role}`,
-      snippet: `${exp.period} · ${exp.description}`,
-    })),
     ...AUDIOVISUAL_PROJECTS.map((project) => ({
       id: `audiovisual-${project.id}`,
       pageLabel: 'Audiovisual',
@@ -84,13 +48,6 @@ function buildSearchIndex() {
         .filter(Boolean)
         .join(' · '),
     })),
-    {
-      id: 'fotografia-galeria',
-      pageLabel: 'Fotografia',
-      path: '/fotografia',
-      title: `${FOTOGRAFIA_DATA.heading} (${FOTOGRAFIA_DATA.instagramHandle})`,
-      snippet: FOTOGRAFIA_DATA.description,
-    },
     {
       id: 'ilustracao-azariel',
       pageLabel: 'Ilustração',
@@ -124,6 +81,55 @@ function buildSearchIndex() {
       snippet: [project.subtitle, ...(project.paragraphs ?? [])]
         .filter(Boolean)
         .join(' · '),
+    })),
+    {
+      id: 'sobre-bio',
+      pageLabel: 'Sobre',
+      path: '/sobre',
+      title: `${SOBRE_DATA.pageHeading} — ${SOBRE_DATA.bioHeading}`,
+      snippet: [
+        ...SOBRE_DATA.paragraphs,
+        ...(SOBRE_DATA.pillars ?? []).map(
+          (pillar) => `${pillar.title}: ${pillar.description}`
+        ),
+      ].join(' · '),
+    },
+    {
+      id: 'curriculo-resumo',
+      pageLabel: 'Currículo',
+      path: '/curriculo',
+      title: `${RESUME_PROFILE.fullName} — ${RESUME_PROFILE.role}`,
+      snippet: `${RESUME_PROFILE.objective} ${RESUME_PROFILE.qualificationsSummary}`,
+    },
+    {
+      id: 'curriculo-formacao',
+      pageLabel: 'Currículo · Formação',
+      path: '/curriculo',
+      title: RESUME_EDUCATION.institution,
+      snippet: `${RESUME_EDUCATION.degree} · ${RESUME_EDUCATION.expectedGraduation}`,
+    },
+    ...RESUME_SKILLS.map((group) => ({
+      id: `curriculo-skill-${group.id}`,
+      pageLabel: 'Currículo · Conhecimentos',
+      path: '/curriculo',
+      title: group.category,
+      snippet: [group.summary, ...(group.items ?? [])]
+        .filter(Boolean)
+        .join(' · '),
+    })),
+    ...RESUME_AWARDS.map((award) => ({
+      id: `curriculo-award-${award.id}`,
+      pageLabel: 'Currículo · Premiações',
+      path: '/curriculo',
+      title: award.title,
+      snippet: `${award.organization} · ${award.year}`,
+    })),
+    ...RESUME_EXPERIENCE.map((exp) => ({
+      id: `curriculo-exp-${exp.id}`,
+      pageLabel: 'Currículo · Experiência',
+      path: '/curriculo',
+      title: `${exp.company} — ${exp.role}`,
+      snippet: `${exp.period} · ${exp.description}`,
     })),
   ];
 }

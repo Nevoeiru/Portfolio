@@ -1,3 +1,27 @@
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(73, 170, 212, 0.36) var(--color-bg-deep);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--color-bg-deep);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(73, 170, 212, 0.34);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-bg-deep);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(73, 170, 212, 0.56);
+}
+
 body {
   min-height: 100dvh;
   background:
@@ -54,5 +78,27 @@ body {
 @media (max-width: 640px) {
   .portfolio-container {
     padding-inline: var(--space-4);
+  }
+}
+
+@media print {
+  .page-shell__header,
+  .page-shell__footer,
+  .back-to-top {
+    display: none !important;
+  }
+
+  .page-shell__main {
+    padding-top: 0 !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .portfolio-container {
+    max-width: 100%;
+    padding-inline: 0;
   }
 }

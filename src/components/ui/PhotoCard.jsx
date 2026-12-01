@@ -1,4 +1,5 @@
 import { LayersIcon, MaximizeIcon } from '@icons';
+import { parseInstagramCaption } from '@utils';
 import './PhotoCard.css';
 
 function formatPhotoDate(timestamp = '') {
@@ -20,17 +21,20 @@ function formatPhotoDate(timestamp = '') {
 
 export function PhotoCard({ photo = {}, onSelect }) {
   const src = photo?.src ?? '';
-  const caption = photo?.caption ?? '';
   const photoCount = photo?.photoCount ?? 1;
-  const alt = caption || 'Fotografia de Igor Antunes Silva';
   const dateLabel = formatPhotoDate(photo?.timestamp);
+  const { title, body } = parseInstagramCaption(photo?.caption ?? '');
+  const displayTitle = title || body || 'Registro fotográfico';
+  const alt = title || 'Fotografia de Igor Antunes Silva';
 
   return (
     <button
       type="button"
       className="photo-card"
       onClick={() => onSelect?.()}
-      aria-label={caption ? `Abrir álbum: ${caption}` : 'Abrir fotografia'}
+      aria-label={
+        title ? `Abrir álbum: ${title}` : 'Abrir registro fotográfico'
+      }
     >
       <div className="photo-card__media">
         {src ? (
@@ -54,12 +58,14 @@ export function PhotoCard({ photo = {}, onSelect }) {
         </span>
       </div>
 
-      {dateLabel || caption ? (
+      {dateLabel || displayTitle ? (
         <div className="photo-card__body">
           {dateLabel ? (
             <span className="photo-card__date">{dateLabel}</span>
           ) : null}
-          {caption ? <p className="photo-card__caption">{caption}</p> : null}
+          {displayTitle ? (
+            <h3 className="photo-card__title">{displayTitle}</h3>
+          ) : null}
         </div>
       ) : null}
     </button>

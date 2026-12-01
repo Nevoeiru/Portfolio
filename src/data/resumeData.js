@@ -13,44 +13,114 @@ export const RESUME_EDUCATION = {
   expectedGraduation: 'Previsão de conclusão: Dezembro/2026',
 };
 
-export const RESUME_ACADEMIC_EXPERIENCE = [
-  {
-    id: 'clube-rpg',
-    title: 'Clube de RPG Online (Fundador e Presidente)',
-    institution: 'PUCPR',
-    period: '2024 a 2026',
-  },
-];
-
 export const RESUME_SKILLS = [
   {
-    id: 'softwares',
-    category: 'Softwares',
+    id: 'camera-fotografia',
+    category: 'Câmera, Luz & Fotografia',
+    summary:
+      'Planejamento fotográfico, operação de câmera voltada à narrativa e ao movimento, iluminação de set e fotografia artística.',
     items: [
-      'Pacote Office (Word, Excel) – Avançado',
-      'Pacote Adobe (Premiere, After Effects, Photoshop) – Inter/Avançado',
-      'Blender – Intermediário',
+      'Operação de Câmera',
+      'Multicâmera',
+      'Câmera em Movimento',
+      'Câmera na Mão',
+      'Linha Canon',
+      'Direção de Fotografia',
+      'Iluminação de Set',
+      'Fotografia Artística e Retrato',
     ],
   },
   {
-    id: 'fotografia',
-    category: 'Fotografia',
-    items: ['Operação de Câmera', 'Iluminação de Set'],
-  },
-  {
-    id: 'arte-cenografia',
-    category: 'Arte e Cenografia',
+    id: 'pre-producao-roteiro',
+    category: 'Pré-Produção & Roteiro',
+    summary:
+      'Estruturação narrativa, escrita, desenvolvimento de mundos, formatação de roteiros e organização de pré-produção.',
     items: [
-      'Cenografia Física',
-      'Construção de Cenários',
-      'Planta Baixa',
-      'Modelagem 3D',
+      'Roteirização',
+      'Escrita Criativa & Worldbuilding',
+      'Desenvolvimento de Histórias',
+      'Formatação de Roteiro',
+      'Celtx',
+      'Pacote Office (Word, Excel)',
+      'Planejamento de Produção',
     ],
   },
   {
-    id: 'narrativa',
-    category: 'Narrativa',
-    items: ['Roteirização', 'Escrita', 'Formatação de Roteiro'],
+    id: '3d-previsualizacao',
+    category: 'Modelagem 3D & Pré-Visualização',
+    summary:
+      'Modelagem 3D em nível arquitetônico para pré-visualização espacial de sets, teste de lentes, movimentação de câmera e plantas baixas.',
+    items: [
+      'Blender',
+      'Modelagem Arquitetônica',
+      'Pré-Visualização de Locações e Lentes',
+      'Plantas Baixas',
+      'Planejamento Cenográfico em 3D',
+    ],
+  },
+  {
+    id: 'pos-producao-adobe',
+    category: 'Pós-Produção & Pacote Adobe',
+    summary:
+      'Montagem narrativa, motion graphics, composição, finalização visual e peças gráficas no ecossistema Adobe.',
+    items: [
+      'Adobe Premiere Pro',
+      'Adobe After Effects',
+      'Adobe Photoshop',
+      'Pacote Adobe',
+      'Edição e Montagem Narrativa',
+      'Motion Graphics',
+      'Design de Cartazes e Identidade Visual',
+    ],
+  },
+  {
+    id: 'animacao',
+    category: 'Animação',
+    summary:
+      'Produção de curtas autorais e experimentos quadro a quadro, com fluxo em transição do After Effects para o Blender.',
+    items: [
+      'Animação em Blender (em transição)',
+      'Animação & Motion (After Effects)',
+      'Stopmotion & Técnicas Handmade',
+      'Direção de Animação',
+    ],
+  },
+  {
+    id: 'ilustracao-narrativa',
+    category: 'Ilustração & Narrativa Visual',
+    summary:
+      'Criação de personagens originais, estudos visuais, roteiro de quadrinhos e desenvolvimento de conceito e lore.',
+    items: [
+      'Ilustração Digital',
+      'Design de Personagens (Character Design)',
+      'Roteiro de HQ',
+      'Desenvolvimento de Conceito e Lore',
+      'Clip Studio Paint',
+      'Ibis Paint X',
+    ],
+  },
+  {
+    id: 'cenografia-oficina-artesanato',
+    category: 'Cenografia Física, Marcenaria & Artesanato',
+    summary:
+      'Construção física de cenários, paredes, tapadeiras e props do planejamento à execução manual, dominando ferramentas de marcenaria, acabamento cenográfico e modelismo artesanal.',
+    items: [
+      'Construção de Tapadeiras, Paredes e Estruturas (Madeira/MDF)',
+      'Furadeira & Parafusadeira',
+      'Serra de Mesa & Serra Circular Manual',
+      'Serra Tico-Tico & Serra Meia-Esquadria',
+      'Serra Mármore (Makita) & Microrretífica',
+      'Lixadeira Elétrica & Grampeador / Pinador',
+      'Ferramentas Manuais (Serrote, Esquadro, Trena, Nível, Grampos)',
+      'Preparo de Superfície (Massa Corrida, Massa Madeira, Lixamento)',
+      'Pintura Cenográfica (Rolo, Pincel, Spray, Texturas e Envelhecimento)',
+      'Colas Técnicas (PVA, Contato, Cola Quente, Instantânea, Epóxi)',
+      'Apoio em Elétrica Cênica Simples (Fita LED, Bocais, Ferro de Solda — sem certificação elétrica)',
+      'Corte de Precisão (Estilete, Tesoura, Base de Corte, Régua Metálica)',
+      'Maquetes Físicas & Protótipos (Papel, Papelão, Pluma)',
+      'EVA, Espuma & Isopor',
+      'Prop Making, Costura & Modelagem Manual (sob demanda)',
+    ],
   },
 ];
 
@@ -85,7 +155,8 @@ export const RESUME_AWARDS = [
   },
   {
     id: 'oba-2019',
-    title: 'Olimpíada Brasileira de Astronomia e Astronáutica (OBA) – Participação',
+    title:
+      'Olimpíada Brasileira de Astronomia e Astronáutica (OBA) – Participação',
     organization: 'S.A.B. e AEB',
     year: '2019',
     featured: false,

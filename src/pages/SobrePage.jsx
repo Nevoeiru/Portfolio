@@ -1,25 +1,24 @@
 import {
-  CATEGORY_CARDS,
   CONTACT_INFO,
+  RESUME_AWARDS,
   RESUME_PROFILE,
   SOBRE_DATA,
 } from '@data';
+import { AwardIcon } from '@icons';
 import { ContactBlock, CtaButton } from '@components/ui';
-import {
-  ResumeAwardsSection,
-  ResumeEducationSection,
-  ResumeExperienceSection,
-  ResumeSkillsSection,
-} from '@sections';
+import { calculateAge } from '@utils';
 import './SobrePage.css';
 
 export function SobrePage({ onNavigate }) {
+  const { year, month, day } = SOBRE_DATA.birthDate;
+  const age = calculateAge(year, month, day);
+  const leadParagraph = SOBRE_DATA.bioLeadTemplate.replace(
+    '{age}',
+    String(age)
+  );
   const paragraphs = SOBRE_DATA?.paragraphs ?? [];
-  const fullName = RESUME_PROFILE?.fullName ?? 'Igor Antunes Silva';
-  const role = RESUME_PROFILE?.role ?? '';
-  const location = RESUME_PROFILE?.location ?? '';
-  const objective = RESUME_PROFILE?.objective ?? '';
-  const qualificationsSummary = RESUME_PROFILE?.qualificationsSummary ?? '';
+  const pillars = SOBRE_DATA?.pillars ?? [];
+  const featuredAwards = (RESUME_AWARDS ?? []).filter((item) => item.featured);
 
   return (
     <div className="sobre-page">
@@ -33,17 +32,12 @@ export function SobrePage({ onNavigate }) {
               <h1 id="sobre-page-title" className="sobre-page__title">
                 {SOBRE_DATA.pageHeading}
               </h1>
-              <p className="sobre-page__identity">
-                {fullName} · {role} · {location}
-              </p>
+              <p className="sobre-page__subtitle">{SOBRE_DATA.pageSubtitle}</p>
             </div>
 
-            {objective ? (
-              <div className="sobre-page__objective">
-                <span className="sobre-page__objective-label">OBJETIVO:</span>
-                <span>{objective}</span>
-              </div>
-            ) : null}
+            <span className="sobre-page__identity">
+              {RESUME_PROFILE.fullName} · Curitiba, PR
+            </span>
           </div>
 
           <div className="sobre-page__banner-wrap">
@@ -56,10 +50,13 @@ export function SobrePage({ onNavigate }) {
         </div>
       </section>
 
-      <section className="sobre-page__content" aria-label="Biografia e contatos">
+      <section
+        className="sobre-page__content"
+        aria-label="Biografia e contatos"
+      >
         <div className="portfolio-container sobre-page__grid">
           <article className="sobre-page__panel">
-            <span className="script-slugline">BIOGRAFIA &amp; PERFIL</span>
+            <span className="script-slugline">BIOGRAFIA &amp; PROCESSO</span>
             <h2 className="sobre-page__bio-heading">{SOBRE_DATA.bioHeading}</h2>
 
             <p className="sobre-page__bio-paragraph">
@@ -70,22 +67,40 @@ export function SobrePage({ onNavigate }) {
               {SOBRE_DATA.introAfterBold}
             </p>
 
+            <p className="sobre-page__bio-paragraph">{leadParagraph}</p>
+
             {paragraphs.map((paragraph) => (
               <p key={paragraph} className="sobre-page__bio-paragraph">
                 {paragraph}
               </p>
             ))}
 
-            {qualificationsSummary ? (
-              <div className="sobre-page__qualifications">
-                <span className="sobre-page__qualifications-label">
-                  RESUMO DE QUALIFICAÇÕES
+            {featuredAwards.length > 0 ? (
+              <div className="sobre-page__awards-box">
+                <span className="sobre-page__awards-label">
+                  {SOBRE_DATA.highlightsHeading}
                 </span>
-                <p className="sobre-page__bio-paragraph">
-                  {qualificationsSummary}
-                </p>
+                <ul className="sobre-page__awards-list">
+                  {featuredAwards.map((award) => (
+                    <li key={award.id} className="sobre-page__award-item">
+                      <AwardIcon size={15} className="sobre-page__award-icon" />
+                      <span>
+                        {award.title} ({award.organization}, {award.year})
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ) : null}
+
+            <div className="sobre-page__resume-cta">
+              <CtaButton
+                label={SOBRE_DATA.resumeCtaLabel}
+                to={SOBRE_DATA.resumeCtaTo}
+                onNavigate={onNavigate}
+                variant="primary"
+              />
+            </div>
           </article>
 
           <aside className="sobre-page__panel">
@@ -95,29 +110,33 @@ export function SobrePage({ onNavigate }) {
         </div>
       </section>
 
-      <div className="portfolio-container sobre-page__resume-stack">
-        <ResumeEducationSection />
-        <ResumeSkillsSection />
-        <ResumeAwardsSection />
-        <ResumeExperienceSection />
-      </div>
+      {pillars.length > 0 ? (
+        <section
+          className="sobre-page__pillars"
+          aria-labelledby="sobre-pillars-title"
+        >
+          <div className="portfolio-container sobre-page__pillars-inner">
+            <div className="sobre-page__pillars-head">
+              <span className="script-slugline">PONTE ENTRE FRENTES</span>
+              <h2 id="sobre-pillars-title" className="sobre-page__pillars-title">
+                {SOBRE_DATA.pillarsHeading}
+              </h2>
+            </div>
 
-      <section
-        className="sobre-page__categories"
-        aria-label="Categorias do portfólio"
-      >
-        <div className="portfolio-container sobre-page__categories-row">
-          {(CATEGORY_CARDS ?? []).map((card) => (
-            <CtaButton
-              key={card.id}
-              label={card.label}
-              to={card.to}
-              onNavigate={onNavigate}
-              variant="ghost"
-            />
-          ))}
-        </div>
-      </section>
+            <div className="sobre-page__pillars-grid">
+              {pillars.map((pillar) => (
+                <article key={pillar.id} className="sobre-page__pillar-card">
+                  <span className="sobre-page__pillar-tag">{pillar.tag}</span>
+                  <h3 className="sobre-page__pillar-title">{pillar.title}</h3>
+                  <p className="sobre-page__pillar-desc">
+                    {pillar.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

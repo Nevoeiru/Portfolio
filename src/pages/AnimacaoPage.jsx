@@ -1,12 +1,12 @@
 import {
-  ANIMACAO_CTA,
   ANIMACAO_HEADING,
   ANIMACAO_PROJECTS,
+  ANIMACAO_SUBTITLE,
 } from '@data';
-import { CtaButton, VideoCard } from '@components/ui';
+import { VideoCard } from '@components/ui';
 import './AnimacaoPage.css';
 
-export function AnimacaoPage({ onNavigate, onSelectVideo }) {
+export function AnimacaoPage({ onSelectVideo }) {
   const projects = ANIMACAO_PROJECTS ?? [];
 
   return (
@@ -23,6 +23,7 @@ export function AnimacaoPage({ onNavigate, onSelectVideo }) {
             <h1 id="animacao-page-title" className="animacao-page__title">
               {ANIMACAO_HEADING}
             </h1>
+            <p className="animacao-page__subtitle">{ANIMACAO_SUBTITLE}</p>
           </div>
           <span className="animacao-page__count">
             {String(projects.length).padStart(2, '0')} PROJETOS
@@ -44,16 +45,6 @@ export function AnimacaoPage({ onNavigate, onSelectVideo }) {
               onSelect={(selected) => onSelectVideo?.(selected, 'ANIMAÇÃO')}
             />
           ))}
-        </div>
-      </section>
-
-      <section className="animacao-page__cta" aria-label="Próxima seção">
-        <div className="portfolio-container animacao-page__cta-inner">
-          <CtaButton
-            label={ANIMACAO_CTA.label}
-            to={ANIMACAO_CTA.to}
-            onNavigate={onNavigate}
-          />
         </div>
       </section>
     </div>

@@ -1,0 +1,163 @@
+.curriculo-page {
+  contain: layout style;
+  padding-bottom: var(--space-16);
+}
+
+.curriculo-page__hero {
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-6);
+}
+
+.curriculo-page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.curriculo-page__title {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+}
+
+.curriculo-page__subtitle {
+  margin-top: var(--space-2);
+  font-family: var(--font-script);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.curriculo-page__print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  font-family: var(--font-script);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  transition: border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.curriculo-page__print-btn:hover {
+  border-color: var(--color-accent-bright);
+  background-color: var(--color-surface-elevated);
+}
+
+.curriculo-page__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.curriculo-page__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.curriculo-page__contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text-body);
+  font-size: var(--text-sm);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.curriculo-page__contact-chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.curriculo-page__summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: var(--space-4);
+}
+
+.curriculo-page__summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.curriculo-page__card-label {
+  font-family: var(--font-script);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+}
+
+.curriculo-page__objective-text {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.curriculo-page__summary-text {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--color-text-body);
+}
+
+@media (max-width: 820px) {
+  .curriculo-page__summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .curriculo-page {
+    padding-bottom: 0;
+  }
+
+  .curriculo-page__hero {
+    padding-top: 0;
+    padding-bottom: var(--space-4);
+  }
+
+  .curriculo-page__print-btn {
+    display: none !important;
+  }
+
+  .curriculo-page__title,
+  .curriculo-page__objective-text {
+    color: #0f172a;
+  }
+
+  .curriculo-page__subtitle,
+  .curriculo-page__summary-text,
+  .curriculo-page__contact-chip {
+    color: #334155;
+  }
+
+  .curriculo-page__summary-card,
+  .curriculo-page__contact-chip {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+    break-inside: avoid;
+  }
+}

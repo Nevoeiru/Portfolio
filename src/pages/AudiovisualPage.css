@@ -31,6 +31,13 @@
   color: var(--color-text-primary);
 }
 
+.audiovisual-page__subtitle {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  max-width: 56ch;
+}
+
 .audiovisual-page__count {
   font-family: var(--font-script);
   font-size: var(--text-xs);
@@ -72,15 +79,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-5);
-}
-
-.audiovisual-page__cta {
-  padding-top: var(--space-12);
-}
-
-.audiovisual-page__cta-inner {
-  display: flex;
-  justify-content: center;
 }
 
 @media (max-width: 960px) {

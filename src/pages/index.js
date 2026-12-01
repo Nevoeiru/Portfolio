@@ -5,3 +5,4 @@ export { IlustracaoPage } from './IlustracaoPage.jsx';
 export { AnimacaoPage } from './AnimacaoPage.jsx';
 export { ModelagemPage } from './ModelagemPage.jsx';
 export { SobrePage } from './SobrePage.jsx';
+export { CurriculoPage } from './CurriculoPage.jsx';

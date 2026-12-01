@@ -3,6 +3,10 @@ import { MailIcon, MenuIcon, SearchIcon } from '@icons';
 import { NavLink } from '@components/ui';
 import './SiteHeader.css';
 
+const DESKTOP_NAV_ITEMS = (NAV_ITEMS ?? []).filter(
+  (item) => item.id !== 'home'
+);
+
 export function SiteHeader({
   currentPath = '/',
   isScrolled = false,
@@ -41,7 +45,7 @@ export function SiteHeader({
 
         <nav className="site-header__nav" aria-label="Navegação principal">
           <ul className="site-header__nav-list">
-            {(NAV_ITEMS ?? []).map((item) => {
+            {DESKTOP_NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.path;
               const linkClass = isActive
                 ? 'site-header__nav-link site-header__nav-link--active'

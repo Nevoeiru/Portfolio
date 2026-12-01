@@ -34,6 +34,13 @@
   color: var(--color-text-primary);
 }
 
+.ilustracao-page__subtitle {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  max-width: 56ch;
+}
+
 .ilustracao-page__count {
   font-family: var(--font-script);
   font-size: var(--text-xs);
@@ -139,10 +146,6 @@
   align-items: center;
 }
 
-.ilustracao-page__cta {
-  padding-top: var(--space-10);
-}
-
 .ilustracao-page__social {
   padding-top: var(--space-10);
 }
@@ -152,11 +155,6 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-surface);
-}
-
-.ilustracao-page__cta-inner {
-  display: flex;
-  justify-content: center;
 }
 
 @media (max-width: 860px) {

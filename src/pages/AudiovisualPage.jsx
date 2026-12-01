@@ -1,16 +1,15 @@
 import { useState } from 'react';
 import {
-  AUDIOVISUAL_CTA,
   AUDIOVISUAL_FILTERS,
   AUDIOVISUAL_HEADING,
   AUDIOVISUAL_PROJECTS,
+  AUDIOVISUAL_SUBTITLE,
 } from '@data';
-import { CtaButton, VideoCard } from '@components/ui';
+import { VideoCard } from '@components/ui';
 import './AudiovisualPage.css';
 
 export function AudiovisualPage({
   initialFilter = 'todos',
-  onNavigate,
   onSelectVideo,
 }) {
   const [activeFilter, setActiveFilter] = useState(initialFilter || 'todos');
@@ -37,6 +36,9 @@ export function AudiovisualPage({
             <h1 id="audiovisual-page-title" className="audiovisual-page__title">
               {AUDIOVISUAL_HEADING}
             </h1>
+            <p className="audiovisual-page__subtitle">
+              {AUDIOVISUAL_SUBTITLE}
+            </p>
           </div>
 
           <span className="audiovisual-page__count">
@@ -94,16 +96,6 @@ export function AudiovisualPage({
               onSelect={(selected) => onSelectVideo?.(selected, 'AUDIOVISUAL')}
             />
           ))}
-        </div>
-      </section>
-
-      <section className="audiovisual-page__cta" aria-label="Próxima seção">
-        <div className="portfolio-container audiovisual-page__cta-inner">
-          <CtaButton
-            label={AUDIOVISUAL_CTA.label}
-            to={AUDIOVISUAL_CTA.to}
-            onNavigate={onNavigate}
-          />
         </div>
       </section>
     </div>

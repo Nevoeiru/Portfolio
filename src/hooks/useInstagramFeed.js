@@ -1,50 +1,77 @@
 import { useEffect, useState } from 'react';
 
-export function useInstagramFeed() {
-  const [state, setState] = useState({
-    items: [],
-    configured: true,
-    isLoading: true,
-    error: '',
-  });
+let cachedFeed = null;
+let inflightRequest = null;
 
-  useEffect(() => {
-    const controller = new AbortController();
+async function fetchFeedOnce() {
+  if (cachedFeed) {
+    return cachedFeed;
+  }
 
-    async function loadFeed() {
-      try {
-        const response = await fetch('/api/instagram', {
-          signal: controller.signal,
-        });
-
+  if (!inflightRequest) {
+    inflightRequest = fetch('/api/instagram')
+      .then(async (response) => {
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
         }
-
         const payload = await response.json();
-        setState({
+        const result = {
           items: Array.isArray(payload?.items) ? payload.items : [],
           configured: Boolean(payload?.configured),
           isLoading: false,
           error: payload?.error ?? '',
-        });
-      } catch (err) {
-        if (err.name === 'AbortError') {
-          return;
+        };
+        if (!result.error) {
+          cachedFeed = result;
         }
-        setState({
-          items: [],
-          configured: true,
-          isLoading: false,
-          error: 'Não foi possível carregar as fotos do Instagram no momento.',
-        });
+        return result;
+      })
+      .finally(() => {
+        inflightRequest = null;
+      });
+  }
+
+  return inflightRequest;
+}
+
+export function useInstagramFeed() {
+  const [state, setState] = useState(
+    () =>
+      cachedFeed ?? {
+        items: [],
+        configured: true,
+        isLoading: true,
+        error: '',
       }
+  );
+
+  useEffect(() => {
+    if (cachedFeed) {
+      return undefined;
     }
 
-    loadFeed();
+    let isActive = true;
+
+    fetchFeedOnce()
+      .then((result) => {
+        if (isActive) {
+          setState(result);
+        }
+      })
+      .catch(() => {
+        if (isActive) {
+          setState({
+            items: [],
+            configured: true,
+            isLoading: false,
+            error:
+              'Não foi possível carregar as fotos do Instagram no momento.',
+          });
+        }
+      });
 
     return () => {
-      controller.abort();
+      isActive = false;
     };
   }, []);
 

@@ -1,6 +1,6 @@
 import { ILUSTRACAO_ALL_ITEMS, ILUSTRACAO_DATA } from '@data';
 import { MaximizeIcon } from '@icons';
-import { ArtSocialBar, CtaButton } from '@components/ui';
+import { ArtSocialBar } from '@components/ui';
 import './IlustracaoPage.css';
 
 function findArtworkIndex(id) {
@@ -8,8 +8,8 @@ function findArtworkIndex(id) {
   return index >= 0 ? index : 0;
 }
 
-export function IlustracaoPage({ onNavigate, onSelectArtwork }) {
-  const { heading, banner, azariel, sketchesHeading, sketches, cta } =
+export function IlustracaoPage({ onSelectArtwork }) {
+  const { heading, subtitle, banner, azariel, sketchesHeading, sketches } =
     ILUSTRACAO_DATA;
 
   return (
@@ -27,6 +27,7 @@ export function IlustracaoPage({ onNavigate, onSelectArtwork }) {
               <h1 id="ilustracao-page-title" className="ilustracao-page__title">
                 {heading}
               </h1>
+              <p className="ilustracao-page__subtitle">{subtitle}</p>
             </div>
             <span className="ilustracao-page__count">
               07 ARTES · CLIQUE PARA AMPLIAR
@@ -155,12 +156,6 @@ export function IlustracaoPage({ onNavigate, onSelectArtwork }) {
           <div className="ilustracao-page__social-panel">
             <ArtSocialBar />
           </div>
-        </div>
-      </section>
-
-      <section className="ilustracao-page__cta" aria-label="Próxima seção">
-        <div className="portfolio-container ilustracao-page__cta-inner">
-          <CtaButton label={cta.label} to={cta.to} onNavigate={onNavigate} />
         </div>
       </section>
     </div>

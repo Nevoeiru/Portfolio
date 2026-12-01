@@ -1,5 +1,7 @@
 export const ILUSTRACAO_DATA = {
   heading: 'Ilustração',
+  subtitle:
+    'Design de personagens originais, estudos de forma e rabiscos de processo.',
   banner: {
     id: 'banner-boneco-neve',
     src: '/images/ilustracao/banner-boneco-neve.webp',
@@ -8,13 +10,13 @@ export const ILUSTRACAO_DATA = {
     group: 'Ilustração',
   },
   azariel: {
-    heading: 'Azariel Serafim - Personagem original.',
+    heading: 'Azariel Serafim — Personagem original',
     primary: {
       id: 'azariel-corpo-inteiro',
       src: '/images/ilustracao/azariel-corpo-inteiro.webp',
       alt: 'Azariel Serafim - Ilustração de corpo inteiro',
       title: 'Azariel Serafim — Corpo inteiro',
-      group: 'Azariel Serafim - Personagem original.',
+      group: 'Azariel Serafim — Personagem original',
     },
     secondary: [
       {
@@ -22,14 +24,14 @@ export const ILUSTRACAO_DATA = {
         src: '/images/ilustracao/azariel-olho-alado.webp',
         alt: 'Azariel Serafim - Detalhe símbolo alado',
         title: 'Azariel Serafim — Símbolo alado',
-        group: 'Azariel Serafim - Personagem original.',
+        group: 'Azariel Serafim — Personagem original',
       },
       {
         id: 'azariel-alternativo',
         src: '/images/ilustracao/azariel-alternativo.webp',
         alt: 'Azariel Serafim - Estudo alternativo',
         title: 'Azariel Serafim — Estudo alternativo',
-        group: 'Azariel Serafim - Personagem original.',
+        group: 'Azariel Serafim — Personagem original',
       },
     ],
   },
@@ -57,10 +59,6 @@ export const ILUSTRACAO_DATA = {
       group: 'Rabiscos',
     },
   ],
-  cta: {
-    label: 'Veja minhas Animações',
-    to: '/animacao',
-  },
 };
 
 export const ILUSTRACAO_ALL_ITEMS = [

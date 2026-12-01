@@ -1,5 +1,5 @@
 export const SITE_BRAND = 'Igor A. Silva';
-export const SITE_SUBBRAND = '// NEVOEIRO';
+export const SITE_SUBBRAND = '// NIKOLL';
 
 export const NAV_ITEMS = [
   {
@@ -10,18 +10,18 @@ export const NAV_ITEMS = [
     aliases: ['/pagina-inicial', '/página-inicial'],
   },
   {
-    id: 'audiovisual',
-    label: 'Audiovisual',
-    path: '/audiovisual',
-    pageTitle: 'Igor A. Silva - Audiovisual',
-    aliases: ['/curtas', '/edicao', '/edição'],
-  },
-  {
     id: 'fotografia',
     label: 'Fotografia',
     path: '/fotografia',
     pageTitle: 'Igor A. Silva - Fotografia',
     aliases: [],
+  },
+  {
+    id: 'audiovisual',
+    label: 'Audiovisual',
+    path: '/audiovisual',
+    pageTitle: 'Igor A. Silva - Audiovisual',
+    aliases: ['/curtas', '/edicao', '/edição'],
   },
   {
     id: 'ilustracao',
@@ -51,22 +51,29 @@ export const NAV_ITEMS = [
     pageTitle: 'Igor A. Silva - Sobre',
     aliases: [],
   },
+  {
+    id: 'curriculo',
+    label: 'Currículo',
+    path: '/curriculo',
+    pageTitle: 'Igor A. Silva - Currículo',
+    aliases: ['/currículo', '/cv', '/resume'],
+  },
 ];
 
 export const CATEGORY_CARDS = [
+  {
+    id: 'fotografia',
+    label: 'Fotografia',
+    count: '@IGOR.A.SI',
+    to: '/fotografia',
+    description: 'Estudos de luz, atmosfera, ensaios e registros fotográficos.',
+  },
   {
     id: 'audiovisual',
     label: 'Audiovisual',
     count: '11 OBRAS',
     to: '/audiovisual',
     description: 'Curtas, direção de fotografia, edição e motion.',
-  },
-  {
-    id: 'fotografia',
-    label: 'Fotografia',
-    count: 'INSTAGRAM',
-    to: '/fotografia',
-    description: 'Registros fotográficos sincronizados do Instagram.',
   },
   {
     id: 'ilustracao',

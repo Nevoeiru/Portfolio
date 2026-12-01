@@ -1,12 +1,12 @@
 import {
-  MODELAGEM_CTA,
   MODELAGEM_HEADING,
   MODELAGEM_PROJECTS,
+  MODELAGEM_SUBTITLE,
 } from '@data';
-import { CtaButton, ModelCard } from '@components/ui';
+import { ModelCard } from '@components/ui';
 import './ModelagemPage.css';
 
-export function ModelagemPage({ onNavigate, onSelectModel }) {
+export function ModelagemPage({ onSelectModel }) {
   const projects = MODELAGEM_PROJECTS ?? [];
 
   return (
@@ -23,6 +23,7 @@ export function ModelagemPage({ onNavigate, onSelectModel }) {
             <h1 id="modelagem-page-title" className="modelagem-page__title">
               {MODELAGEM_HEADING}
             </h1>
+            <p className="modelagem-page__subtitle">{MODELAGEM_SUBTITLE}</p>
           </div>
 
           <span className="modelagem-page__count">
@@ -44,16 +45,6 @@ export function ModelagemPage({ onNavigate, onSelectModel }) {
               onSelect={onSelectModel}
             />
           ))}
-        </div>
-      </section>
-
-      <section className="modelagem-page__cta" aria-label="Próxima seção">
-        <div className="portfolio-container modelagem-page__cta-inner">
-          <CtaButton
-            label={MODELAGEM_CTA.label}
-            to={MODELAGEM_CTA.to}
-            onNavigate={onNavigate}
-          />
         </div>
       </section>
     </div>

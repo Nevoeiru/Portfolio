@@ -17,6 +17,9 @@ export function ResumeSkillsSection({ skills = RESUME_SKILLS }) {
         {groups.map((group) => (
           <article key={group.id} className="resume-skills__card">
             <h3 className="resume-skills__category">{group.category}</h3>
+            {group.summary ? (
+              <p className="resume-skills__summary">{group.summary}</p>
+            ) : null}
             <ul className="resume-skills__list">
               {(group.items ?? []).map((item) => (
                 <li key={item} className="resume-skills__item">

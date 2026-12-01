@@ -8,15 +8,43 @@
 .site-footer__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  align-items: center;
+  text-align: center;
+  gap: var(--space-5);
+}
+
+.site-footer__top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  font-family: var(--font-script);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.site-footer__top-btn:hover {
+  border-color: var(--color-accent-bright);
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  transform: translateY(-1px);
 }
 
 .site-footer__brand-block {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
 }
 
 .site-footer__fade {
@@ -35,7 +63,8 @@
 .site-footer__nav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
 }
 
 .site-footer__nav-link {
@@ -51,6 +80,7 @@
 .site-footer__groups {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--space-3);
 }
 
@@ -59,6 +89,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--space-3);
 }
 
@@ -73,6 +104,7 @@
 .site-footer__pill {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
@@ -81,6 +113,11 @@
   font-size: var(--text-xs);
   font-weight: 600;
   transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.site-footer__pill-icon {
+  color: var(--color-accent);
+  flex-shrink: 0;
 }
 
 .site-footer__pill:hover {

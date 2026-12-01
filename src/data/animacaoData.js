@@ -1,9 +1,6 @@
 export const ANIMACAO_HEADING = 'Animação';
-
-export const ANIMACAO_CTA = {
-  label: 'Veja minhas Modelagens 3D',
-  to: '/modelagem-3d',
-};
+export const ANIMACAO_SUBTITLE =
+  'Curtas autorais, stopmotion e experimentos quadro a quadro.';
 
 export const ANIMACAO_PROJECTS = [
   {

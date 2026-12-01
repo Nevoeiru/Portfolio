@@ -11,17 +11,14 @@ function buildSlides(slug, label, count, captionsMap = {}) {
 }
 
 export const MODELAGEM_HEADING = 'Modelagem 3D';
-
-export const MODELAGEM_CTA = {
-  label: 'Saiba mais sobre mim',
-  to: '/sobre',
-};
+export const MODELAGEM_SUBTITLE =
+  'Planejamento cenográfico, arquitetura e estudos tridimensionais no Blender.';
 
 export const MODELAGEM_PROJECTS = [
   {
     id: 'cenografia-1',
     title: 'Cenografia 1',
-    subtitle: 'Modelagem Cenográfica Final.',
+    subtitle: 'Modelagem Cenográfica Final',
     showCaptions: true,
     slides: buildSlides('cenografia-1', 'Cenografia 1', 7, {
       1: 'Renderização',
@@ -33,8 +30,8 @@ export const MODELAGEM_PROJECTS = [
       7: 'Renderização em Planta Baixa',
     }),
     paragraphs: [
-      'Trata-se de um planejamento cenográfio, feito por mim, para um projeto universitário.',
-      'Todos os objetos renderizados foram feitos por mim, exceto o fusca, a escada e a poltrona vermelha, que são modelos de Arquivo.',
+      'Trata-se de um planejamento cenográfico, feito por mim, para um projeto universitário.',
+      'Todos os objetos renderizados foram feitos por mim, exceto o fusca, a escada e a poltrona vermelha, que são modelos de arquivo.',
       'Animação de Montagem:',
     ],
     driveEmbed: {
@@ -44,10 +41,10 @@ export const MODELAGEM_PROJECTS = [
   },
   {
     id: 'arena-pro-bendig',
-    title: 'Arena de Pro-Bendig',
-    subtitle: 'Modelagem Experimental de larga escala.',
+    title: 'Arena de Pro-Bending',
+    subtitle: 'Modelagem Experimental de larga escala',
     showCaptions: false,
-    slides: buildSlides('arena-pro-bendig', 'Arena de Pro-Bendig', 14),
+    slides: buildSlides('arena-pro-bendig', 'Arena de Pro-Bending', 14),
     paragraphs: [],
   },
   {
@@ -101,11 +98,11 @@ export const MODELAGEM_PROJECTS = [
   {
     id: 'palco-universitario',
     title: 'Palco Universitário',
-    subtitle: 'Modelagem Experimental para planejamento cenográfico.',
+    subtitle: 'Modelagem Experimental para planejamento cenográfico',
     showCaptions: false,
     slides: buildSlides('palco-universitario', 'Palco Universitário', 7),
     paragraphs: [
-      'Feito com o intuito de ser usado na planegação cenográfica teatral.',
+      'Feito com o intuito de ser usado no planejamento cenográfico teatral.',
     ],
   },
   {

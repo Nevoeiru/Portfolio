@@ -8,7 +8,8 @@ import {
 } from '@data';
 import { CameraIcon, CubeIcon, FilmIcon, PenToolIcon, PlayIcon } from '@icons';
 import { CtaButton } from '@components/ui';
-import { getYoutubeThumb } from '@utils';
+import { HomePhotographyShowcase } from '@sections';
+import { calculateAge, getYoutubeThumb } from '@utils';
 import './HomePage.css';
 
 const CATEGORY_ICONS = {
@@ -23,6 +24,7 @@ export function HomePage({
   onNavigate,
   onOpenContact,
   onOpenWork,
+  onSelectPhotoAlbum,
 }) {
   const featuredProject =
     AUDIOVISUAL_PROJECTS.find(
@@ -30,6 +32,12 @@ export function HomePage({
     ) ?? AUDIOVISUAL_PROJECTS[0];
 
   const featuredThumb = getYoutubeThumb(featuredProject?.videoId ?? '');
+  const { year, month, day } = DIRECTOR_PREVIEW.birthDate;
+  const currentAge = calculateAge(year, month, day);
+  const directorExcerpt = DIRECTOR_PREVIEW.excerptTemplate.replace(
+    '{age}',
+    String(currentAge)
+  );
 
   return (
     <div className="home-page">
@@ -44,12 +52,10 @@ export function HomePage({
 
             <p className="home-page__hero-subtitle">{HOME_HERO.subtitle}</p>
 
-            <p className="home-page__script-quote">{HOME_HERO.scriptQuote}</p>
-
             <div className="home-page__hero-actions">
               <CtaButton
-                label={HOME_HERO.exploreLabel}
-                to="/audiovisual"
+                label={HOME_HERO.primaryCtaLabel}
+                to={HOME_HERO.primaryCtaTo}
                 onNavigate={onNavigate}
                 variant="primary"
               />
@@ -104,44 +110,10 @@ export function HomePage({
         </div>
       </section>
 
-      <section
-        className="home-page__section"
-        aria-labelledby="home-disciplines-title"
-      >
-        <div className="portfolio-container home-page__section-inner">
-          <div className="home-page__section-head">
-            <div>
-              <span className="script-slugline">SEQ. 01 // PORTFÓLIO</span>
-              <h2 id="home-disciplines-title" className="home-page__heading">
-                Veja Mais:
-              </h2>
-            </div>
-          </div>
-
-          <div className="home-page__categories-grid">
-            {(CATEGORY_CARDS ?? []).map((card) => {
-              const IconComponent = CATEGORY_ICONS[card.id] ?? FilmIcon;
-              return (
-                <button
-                  key={card.id}
-                  type="button"
-                  className="home-page__category-card"
-                  onClick={() => onNavigate?.(card.to)}
-                >
-                  <div className="home-page__category-top">
-                    <IconComponent size={20} />
-                    <span className="home-page__category-count">
-                      {card.count}
-                    </span>
-                  </div>
-                  <h3 className="home-page__category-title">{card.label}</h3>
-                  <p className="home-page__category-desc">{card.description}</p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <HomePhotographyShowcase
+        onNavigate={onNavigate}
+        onSelectAlbum={onSelectPhotoAlbum}
+      />
 
       <section
         className="home-page__section"
@@ -210,6 +182,45 @@ export function HomePage({
         </div>
       </section>
 
+      <section
+        className="home-page__section"
+        aria-labelledby="home-disciplines-title"
+      >
+        <div className="portfolio-container home-page__section-inner">
+          <div className="home-page__section-head">
+            <div>
+              <span className="script-slugline">SEQ. 03 // PORTFÓLIO</span>
+              <h2 id="home-disciplines-title" className="home-page__heading">
+                Áreas de Atuação
+              </h2>
+            </div>
+          </div>
+
+          <div className="home-page__categories-grid">
+            {(CATEGORY_CARDS ?? []).map((card) => {
+              const IconComponent = CATEGORY_ICONS[card.id] ?? FilmIcon;
+              return (
+                <button
+                  key={card.id}
+                  type="button"
+                  className="home-page__category-card"
+                  onClick={() => onNavigate?.(card.to)}
+                >
+                  <div className="home-page__category-top">
+                    <IconComponent size={20} />
+                    <span className="home-page__category-count">
+                      {card.count}
+                    </span>
+                  </div>
+                  <h3 className="home-page__category-title">{card.label}</h3>
+                  <p className="home-page__category-desc">{card.description}</p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <section className="home-page__section" aria-label="Sobre o diretor">
         <div className="portfolio-container">
           <div className="home-page__director-card">
@@ -232,15 +243,19 @@ export function HomePage({
                   {DIRECTOR_PREVIEW.subtitle}
                 </p>
               ) : null}
-              <p className="home-page__director-text">
-                {DIRECTOR_PREVIEW.excerpt}
-              </p>
+              <p className="home-page__director-text">{directorExcerpt}</p>
             </div>
 
             <div className="home-page__director-cta">
               <CtaButton
                 label={DIRECTOR_PREVIEW.buttonLabel}
                 to={DIRECTOR_PREVIEW.to}
+                onNavigate={onNavigate}
+                variant="ghost"
+              />
+              <CtaButton
+                label={DIRECTOR_PREVIEW.resumeButtonLabel}
+                to={DIRECTOR_PREVIEW.resumeTo}
                 onNavigate={onNavigate}
                 variant="ghost"
               />

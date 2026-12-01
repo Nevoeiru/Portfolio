@@ -1,5 +1,5 @@
 export const CONTACT_INFO = {
-  heading: 'Contatos:',
+  heading: 'Contatos',
   location: 'Prado Velho, Curitiba - Paraná',
   phoneLabel: 'Telefone / WhatsApp: (41) 9 8533-0349',
   phoneShort: '(41) 9 8533-0349',

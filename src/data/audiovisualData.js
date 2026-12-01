@@ -1,9 +1,6 @@
 export const AUDIOVISUAL_HEADING = 'Audiovisual';
-
-export const AUDIOVISUAL_CTA = {
-  label: 'Veja minhas Ilustrações',
-  to: '/ilustracao',
-};
+export const AUDIOVISUAL_SUBTITLE =
+  'Curtas-metragens, direção de fotografia, edição e motion design.';
 
 export const AUDIOVISUAL_FILTERS = [
   { id: 'todos', label: 'TODOS' },
@@ -30,18 +27,18 @@ export const AUDIOVISUAL_PROJECTS = [
   },
   {
     id: 'palworld-vs-pokemon',
-    title: 'Palworld VS Pokemon',
-    subtitle: 'Vídeo-ensaio experimental.',
+    title: 'Palworld vs. Pokémon',
+    subtitle: 'Vídeo-ensaio experimental',
     videoId: 'jWmCV2Pcl_E',
-    embedTitle: 'Palwolrd VS Pokemon - Ensaio Legislativo',
+    embedTitle: 'Palworld vs. Pokémon - Ensaio Legislativo',
     categories: ['edicao', 'motion'],
     rolesHeading: 'Funções:',
-    roles: ['Edição e Motion.'],
+    roles: ['Edição e Motion'],
   },
   {
     id: 'videocast-avatar',
     title: 'Videocast - Avatar',
-    subtitle: 'Vídeo experimental simulando podcast.',
+    subtitle: 'Vídeo experimental simulando podcast',
     videoId: 'w36oYBMl__k',
     embedTitle: 'Podcast - Avatar // Fazendo História #1!',
     categories: ['edicao'],
@@ -81,7 +78,7 @@ export const AUDIOVISUAL_PROJECTS = [
     videoId: 'Ots8QHYbK_Y',
     embedTitle: 'Bloqueio Criativo',
     categories: ['curtas', 'fotografia'],
-    rolesHeading: 'Funções',
+    rolesHeading: 'Funções:',
     roles: ['Direção de Fotografia'],
   },
   {
@@ -100,7 +97,7 @@ export const AUDIOVISUAL_PROJECTS = [
     embedTitle: 'Fila solo - Despedida Fortnite c5s2',
     categories: ['edicao'],
     rolesHeading: 'Funções:',
-    roles: ['Edição e planejamento.'],
+    roles: ['Edição e planejamento'],
   },
   {
     id: 'como-conquistar-ela',

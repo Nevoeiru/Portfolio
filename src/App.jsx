@@ -22,6 +22,7 @@ import {
 import {
   AnimacaoPage,
   AudiovisualPage,
+  CurriculoPage,
   FotografiaPage,
   HomePage,
   IlustracaoPage,
@@ -104,48 +105,34 @@ export function App() {
           <AudiovisualPage
             key={initialFilter}
             initialFilter={initialFilter}
-            onNavigate={navigate}
             onSelectVideo={handleOpenVideo}
           />
         );
       case 'fotografia':
-        return (
-          <FotografiaPage
-            onNavigate={navigate}
-            onSelectAlbum={setActivePhotoAlbum}
-          />
-        );
+        return <FotografiaPage onSelectAlbum={setActivePhotoAlbum} />;
       case 'ilustracao':
         return (
           <IlustracaoPage
-            onNavigate={navigate}
             onSelectArtwork={(index) =>
               handleOpenLightbox(ILUSTRACAO_ALL_ITEMS, index)
             }
           />
         );
       case 'animacao':
-        return (
-          <AnimacaoPage
-            onNavigate={navigate}
-            onSelectVideo={handleOpenVideo}
-          />
-        );
+        return <AnimacaoPage onSelectVideo={handleOpenVideo} />;
       case 'modelagem-3d':
-        return (
-          <ModelagemPage
-            onNavigate={navigate}
-            onSelectModel={setActiveModel}
-          />
-        );
+        return <ModelagemPage onSelectModel={setActiveModel} />;
       case 'sobre':
         return <SobrePage onNavigate={navigate} />;
+      case 'curriculo':
+        return <CurriculoPage />;
       default:
         return (
           <HomePage
             onNavigate={navigate}
             onOpenContact={() => setIsContactOpen(true)}
             onOpenWork={handleOpenSelectedWork}
+            onSelectPhotoAlbum={setActivePhotoAlbum}
           />
         );
     }
