@@ -3,7 +3,7 @@ import { useCopyToClipboard } from '@hooks';
 import './CopyEmailButton.css';
 
 export function CopyEmailButton({
-  email = 'nevoeiro.elm@gmail.com',
+  email = 'igorasilva.contact@gmail.com',
   compact = false,
 }) {
   const { copied, copy } = useCopyToClipboard();

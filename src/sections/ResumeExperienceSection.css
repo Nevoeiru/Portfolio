@@ -1,0 +1,90 @@
+.resume-experience {
+  contain: layout style;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.resume-experience__head {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.resume-experience__title {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.resume-experience__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.resume-experience__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.resume-experience__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.resume-experience__company-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.resume-experience__icon {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.resume-experience__company {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.resume-experience__period {
+  padding: 3px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-soft);
+  font-family: var(--font-script);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.resume-experience__role {
+  font-family: var(--font-script);
+  font-size: var(--text-sm);
+  color: var(--color-text-body);
+}
+
+.resume-experience__desc {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+@media (max-width: 860px) {
+  .resume-experience__grid {
+    grid-template-columns: 1fr;
+  }
+}

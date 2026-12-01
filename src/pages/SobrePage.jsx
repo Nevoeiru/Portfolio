@@ -1,9 +1,25 @@
-import { CATEGORY_CARDS, CONTACT_INFO, SOBRE_DATA } from '@data';
+import {
+  CATEGORY_CARDS,
+  CONTACT_INFO,
+  RESUME_PROFILE,
+  SOBRE_DATA,
+} from '@data';
 import { ContactBlock, CtaButton } from '@components/ui';
+import {
+  ResumeAwardsSection,
+  ResumeEducationSection,
+  ResumeExperienceSection,
+  ResumeSkillsSection,
+} from '@sections';
 import './SobrePage.css';
 
 export function SobrePage({ onNavigate }) {
   const paragraphs = SOBRE_DATA?.paragraphs ?? [];
+  const fullName = RESUME_PROFILE?.fullName ?? 'Igor Antunes Silva';
+  const role = RESUME_PROFILE?.role ?? '';
+  const location = RESUME_PROFILE?.location ?? '';
+  const objective = RESUME_PROFILE?.objective ?? '';
+  const qualificationsSummary = RESUME_PROFILE?.qualificationsSummary ?? '';
 
   return (
     <div className="sobre-page">
@@ -17,7 +33,17 @@ export function SobrePage({ onNavigate }) {
               <h1 id="sobre-page-title" className="sobre-page__title">
                 {SOBRE_DATA.pageHeading}
               </h1>
+              <p className="sobre-page__identity">
+                {fullName} · {role} · {location}
+              </p>
             </div>
+
+            {objective ? (
+              <div className="sobre-page__objective">
+                <span className="sobre-page__objective-label">OBJETIVO:</span>
+                <span>{objective}</span>
+              </div>
+            ) : null}
           </div>
 
           <div className="sobre-page__banner-wrap">
@@ -33,7 +59,7 @@ export function SobrePage({ onNavigate }) {
       <section className="sobre-page__content" aria-label="Biografia e contatos">
         <div className="portfolio-container sobre-page__grid">
           <article className="sobre-page__panel">
-            <span className="script-slugline">BIOGRAFIA</span>
+            <span className="script-slugline">BIOGRAFIA &amp; PERFIL</span>
             <h2 className="sobre-page__bio-heading">{SOBRE_DATA.bioHeading}</h2>
 
             <p className="sobre-page__bio-paragraph">
@@ -49,6 +75,17 @@ export function SobrePage({ onNavigate }) {
                 {paragraph}
               </p>
             ))}
+
+            {qualificationsSummary ? (
+              <div className="sobre-page__qualifications">
+                <span className="sobre-page__qualifications-label">
+                  RESUMO DE QUALIFICAÇÕES
+                </span>
+                <p className="sobre-page__bio-paragraph">
+                  {qualificationsSummary}
+                </p>
+              </div>
+            ) : null}
           </article>
 
           <aside className="sobre-page__panel">
@@ -57,6 +94,13 @@ export function SobrePage({ onNavigate }) {
           </aside>
         </div>
       </section>
+
+      <div className="portfolio-container sobre-page__resume-stack">
+        <ResumeEducationSection />
+        <ResumeSkillsSection />
+        <ResumeAwardsSection />
+        <ResumeExperienceSection />
+      </div>
 
       <section
         className="sobre-page__categories"

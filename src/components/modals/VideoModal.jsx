@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { CloseIcon } from '@icons';
+import { AwardIcon, CloseIcon } from '@icons';
 import { MediaEmbed } from '@components/ui';
 import './VideoModal.css';
 
@@ -27,6 +27,7 @@ export function VideoModal({ project = null, categoryLabel = '', onClose }) {
 
   const title = project?.title ?? '';
   const subtitle = project?.subtitle ?? '';
+  const award = project?.award ?? '';
   const mediaType = project?.mediaType ?? 'youtube';
   const videoId = project?.videoId ?? '';
   const driveId = project?.driveId ?? '';
@@ -74,6 +75,13 @@ export function VideoModal({ project = null, categoryLabel = '', onClose }) {
               {title}
             </h2>
             {subtitle ? <p className="video-modal__subtitle">{subtitle}</p> : null}
+
+            {award ? (
+              <div className="video-modal__award">
+                <AwardIcon size={15} />
+                <span>{award}</span>
+              </div>
+            ) : null}
 
             {roles.length > 0 ? (
               <div className="video-modal__roles-block">

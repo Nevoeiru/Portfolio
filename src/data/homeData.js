@@ -36,7 +36,8 @@ export const SELECTED_WORKS = [
     id: 'ykaros',
     kind: 'animacao',
     targetId: 'ykaros',
-    tag: 'ANIMAÇÃO',
+    tag: 'ANIMAÇÃO · PRÊMIO PUCPR 2024',
+    award: 'Highlight Melhor Animação — PUCPR · 2024',
     caption: 'Ykaros - Animação',
     rolesSummary: 'Diretor · Roteirista · Animador · Edição e Montagem',
     videoId: 'D-y6hFEqf2E',
@@ -55,6 +56,7 @@ export const SELECTED_WORKS = [
 
 export const DIRECTOR_PREVIEW = {
   slugline: 'INT. PERFIL — SOBRE MIM',
+  subtitle: 'Igor Antunes Silva · Acadêmico em Cinema e Audiovisual (PUCPR)',
   heading: 'Criando mundos e contando histórias.',
   excerpt:
     'Mineiro de 22 anos e prestes a me formar em Cinema e Audiovisual, venho construindo minha base em todos os âmbitos do audiovisual, mas principalmente na operação de câmeras, direção de fotografia e em animação.',

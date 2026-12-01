@@ -12,6 +12,7 @@ export const ANIMACAO_PROJECTS = [
     mediaType: 'youtube',
     videoId: 'D-y6hFEqf2E',
     embedTitle: 'YKAROS - SILENT NIGHT',
+    award: 'Highlight Melhor Animação — PUCPR · 2024',
     rolesHeading: 'Funções:',
     roles: ['Diretor', 'Roteirista', 'Animador', 'Edição e Montagem'],
   },

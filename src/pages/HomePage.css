@@ -207,7 +207,7 @@
 
 .home-page__categories-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: var(--space-4);
 }
 
@@ -420,6 +420,12 @@
   font-size: var(--text-xl);
   font-weight: 700;
   color: var(--color-text-primary);
+}
+
+.home-page__director-credential {
+  font-family: var(--font-script);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
 }
 
 .home-page__director-text {

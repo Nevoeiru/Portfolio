@@ -1,12 +1,13 @@
-import { CONTACT_INFO, NAV_ITEMS } from '@data';
+import { ART_SOCIAL_INFO, CONTACT_INFO, NAV_ITEMS } from '@data';
 import { CopyEmailButton, NavLink } from '@components/ui';
 import './SiteFooter.css';
 
 export function SiteFooter({ onNavigate }) {
-  const emailAddress = CONTACT_INFO?.emailAddress ?? 'nevoeiro.elm@gmail.com';
+  const emailAddress = CONTACT_INFO?.emailAddress ?? 'igorasilva.contact@gmail.com';
   const whatsappHref = CONTACT_INFO?.whatsappHref ?? '';
+  const linkedinHref = CONTACT_INFO?.linkedin?.href ?? '';
   const instagramHref = CONTACT_INFO?.instagram?.href ?? '';
-  const linktreeHref = CONTACT_INFO?.linktree?.href ?? '';
+  const artLinks = ART_SOCIAL_INFO?.links ?? [];
 
   return (
     <footer className="site-footer">
@@ -14,7 +15,8 @@ export function SiteFooter({ onNavigate }) {
         <div className="site-footer__brand-block">
           <span className="site-footer__fade">FADE OUT.</span>
           <p className="site-footer__caption">
-            Igor A. Silva (Nikoll) · Cineasta mineiro, atualmente em Curitiba.
+            Igor Antunes Silva (Nikoll) · Acadêmico em Cinema e Audiovisual —
+            Curitiba, PR.
           </p>
         </div>
 
@@ -31,40 +33,61 @@ export function SiteFooter({ onNavigate }) {
           ))}
         </nav>
 
-        <div className="site-footer__channels">
-          <CopyEmailButton email={emailAddress} compact />
+        <div className="site-footer__groups">
+          <div className="site-footer__channels">
+            <CopyEmailButton email={emailAddress} compact />
 
-          {whatsappHref ? (
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="site-footer__pill"
-            >
-              WhatsApp
-            </a>
-          ) : null}
+            {whatsappHref ? (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="site-footer__pill"
+              >
+                WhatsApp
+              </a>
+            ) : null}
 
-          {instagramHref ? (
-            <a
-              href={instagramHref}
-              target="_blank"
-              rel="noreferrer"
-              className="site-footer__pill"
-            >
-              Instagram
-            </a>
-          ) : null}
+            {linkedinHref ? (
+              <a
+                href={linkedinHref}
+                target="_blank"
+                rel="noreferrer"
+                className="site-footer__pill"
+              >
+                LinkedIn
+              </a>
+            ) : null}
 
-          {linktreeHref ? (
-            <a
-              href={linktreeHref}
-              target="_blank"
-              rel="noreferrer"
-              className="site-footer__pill"
-            >
-              Linktree
-            </a>
+            {instagramHref ? (
+              <a
+                href={instagramHref}
+                target="_blank"
+                rel="noreferrer"
+                className="site-footer__pill"
+              >
+                Instagram
+              </a>
+            ) : null}
+          </div>
+
+          {artLinks.length > 0 ? (
+            <div className="site-footer__art-channels">
+              <span className="site-footer__art-label">
+                ARTE // @THENIKOLLCAT
+              </span>
+              {artLinks.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="site-footer__pill"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
           ) : null}
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { ILUSTRACAO_ALL_ITEMS, ILUSTRACAO_DATA } from '@data';
 import { MaximizeIcon } from '@icons';
-import { CtaButton } from '@components/ui';
+import { ArtSocialBar, CtaButton } from '@components/ui';
 import './IlustracaoPage.css';
 
 function findArtworkIndex(id) {
@@ -143,6 +143,17 @@ export function IlustracaoPage({ onNavigate, onSelectArtwork }) {
                 </span>
               </button>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="ilustracao-page__social"
+        aria-label="Redes de ilustração e arte digital"
+      >
+        <div className="portfolio-container">
+          <div className="ilustracao-page__social-panel">
+            <ArtSocialBar />
           </div>
         </div>
       </section>

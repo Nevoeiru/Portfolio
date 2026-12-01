@@ -17,6 +17,13 @@ export const NAV_ITEMS = [
     aliases: ['/curtas', '/edicao', '/edição'],
   },
   {
+    id: 'fotografia',
+    label: 'Fotografia',
+    path: '/fotografia',
+    pageTitle: 'Igor A. Silva - Fotografia',
+    aliases: [],
+  },
+  {
     id: 'ilustracao',
     label: 'Ilustração',
     path: '/ilustracao',
@@ -53,6 +60,13 @@ export const CATEGORY_CARDS = [
     count: '11 OBRAS',
     to: '/audiovisual',
     description: 'Curtas, direção de fotografia, edição e motion.',
+  },
+  {
+    id: 'fotografia',
+    label: 'Fotografia',
+    count: 'INSTAGRAM',
+    to: '/fotografia',
+    description: 'Registros fotográficos sincronizados do Instagram.',
   },
   {
     id: 'ilustracao',

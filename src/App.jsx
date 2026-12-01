@@ -16,11 +16,13 @@ import {
   ArtworkLightbox,
   ContactModal,
   ModelViewerModal,
+  PhotoAlbumModal,
   VideoModal,
 } from '@components/modals';
 import {
   AnimacaoPage,
   AudiovisualPage,
+  FotografiaPage,
   HomePage,
   IlustracaoPage,
   ModelagemPage,
@@ -35,8 +37,9 @@ export function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [activeVideo, setActiveVideo] = useState(null);
-  const [activeArtworkIndex, setActiveArtworkIndex] = useState(null);
+  const [lightboxState, setLightboxState] = useState(null);
   const [activeModel, setActiveModel] = useState(null);
+  const [activePhotoAlbum, setActivePhotoAlbum] = useState(null);
 
   useEffect(() => {
     const handleShortcut = (event) => {
@@ -58,6 +61,12 @@ export function App() {
     }
   }, []);
 
+  const handleOpenLightbox = useCallback((items, index = 0) => {
+    if (Array.isArray(items) && items.length > 0) {
+      setLightboxState({ items, index });
+    }
+  }, []);
+
   const handleOpenSelectedWork = useCallback(
     (work) => {
       if (!work) {
@@ -75,7 +84,7 @@ export function App() {
         );
         handleOpenVideo(found, 'ANIMAÇÃO');
       } else if (work.kind === 'ilustracao') {
-        setActiveArtworkIndex(work.artworkIndex ?? 1);
+        handleOpenLightbox(ILUSTRACAO_ALL_ITEMS, work.artworkIndex ?? 1);
       } else if (work.kind === 'modelagem') {
         const found = MODELAGEM_PROJECTS.find(
           (item) => item.id === work.targetId
@@ -85,7 +94,7 @@ export function App() {
         }
       }
     },
-    [handleOpenVideo]
+    [handleOpenVideo, handleOpenLightbox]
   );
 
   const renderActivePage = () => {
@@ -99,11 +108,20 @@ export function App() {
             onSelectVideo={handleOpenVideo}
           />
         );
+      case 'fotografia':
+        return (
+          <FotografiaPage
+            onNavigate={navigate}
+            onSelectAlbum={setActivePhotoAlbum}
+          />
+        );
       case 'ilustracao':
         return (
           <IlustracaoPage
             onNavigate={navigate}
-            onSelectArtwork={setActiveArtworkIndex}
+            onSelectArtwork={(index) =>
+              handleOpenLightbox(ILUSTRACAO_ALL_ITEMS, index)
+            }
           />
         );
       case 'animacao':
@@ -176,16 +194,26 @@ export function App() {
       />
 
       <ArtworkLightbox
-        items={ILUSTRACAO_ALL_ITEMS}
-        activeIndex={activeArtworkIndex}
-        onChangeIndex={setActiveArtworkIndex}
-        onClose={() => setActiveArtworkIndex(null)}
+        items={lightboxState?.items ?? []}
+        activeIndex={lightboxState ? lightboxState.index : null}
+        onChangeIndex={(nextIndex) =>
+          setLightboxState((prev) =>
+            prev ? { ...prev, index: nextIndex } : null
+          )
+        }
+        onClose={() => setLightboxState(null)}
       />
 
       <ModelViewerModal
         key={activeModel?.id ?? 'closed'}
         project={activeModel}
         onClose={() => setActiveModel(null)}
+      />
+
+      <PhotoAlbumModal
+        key={activePhotoAlbum?.id ?? 'closed-album'}
+        album={activePhotoAlbum}
+        onClose={() => setActivePhotoAlbum(null)}
       />
     </>
   );

@@ -1,0 +1,115 @@
+.art-social-bar {
+  contain: layout style;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.art-social-bar__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.art-social-bar__slugline {
+  font-family: var(--font-script);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+}
+
+.art-social-bar__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.art-social-bar__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.art-social-bar--compact .art-social-bar__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.art-social-bar__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  transition: border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.art-social-bar--compact .art-social-bar__link {
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-bg);
+}
+
+.art-social-bar__link:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface-elevated);
+  transform: translateY(-1px);
+}
+
+.art-social-bar__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.art-social-bar__icon {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.art-social-bar__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.art-social-bar__label {
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.art-social-bar__handle {
+  font-family: var(--font-script);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.art-social-bar__ext {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .art-social-bar__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .art-social-bar__grid,
+  .art-social-bar--compact .art-social-bar__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -140,7 +140,18 @@
 }
 
 .ilustracao-page__cta {
-  padding-top: var(--space-12);
+  padding-top: var(--space-10);
+}
+
+.ilustracao-page__social {
+  padding-top: var(--space-10);
+}
+
+.ilustracao-page__social-panel {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
 }
 
 .ilustracao-page__cta-inner {

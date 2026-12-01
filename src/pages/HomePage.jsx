@@ -6,13 +6,14 @@ import {
   SELECTED_WORKS,
   SELECTED_WORKS_HEADING,
 } from '@data';
-import { CubeIcon, FilmIcon, PenToolIcon, PlayIcon } from '@icons';
+import { CameraIcon, CubeIcon, FilmIcon, PenToolIcon, PlayIcon } from '@icons';
 import { CtaButton } from '@components/ui';
 import { getYoutubeThumb } from '@utils';
 import './HomePage.css';
 
 const CATEGORY_ICONS = {
   audiovisual: FilmIcon,
+  fotografia: CameraIcon,
   ilustracao: PenToolIcon,
   animacao: PlayIcon,
   'modelagem-3d': CubeIcon,
@@ -226,6 +227,11 @@ export function HomePage({
               <h2 className="home-page__director-title">
                 {DIRECTOR_PREVIEW.heading}
               </h2>
+              {DIRECTOR_PREVIEW.subtitle ? (
+                <p className="home-page__director-credential">
+                  {DIRECTOR_PREVIEW.subtitle}
+                </p>
+              ) : null}
               <p className="home-page__director-text">
                 {DIRECTOR_PREVIEW.excerpt}
               </p>

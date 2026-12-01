@@ -1,10 +1,11 @@
-import { PlayIcon } from '@icons';
+import { AwardIcon, PlayIcon } from '@icons';
 import { getYoutubeThumb } from '@utils';
 import './VideoCard.css';
 
 export function VideoCard({ project = {}, badgeText = '', onSelect }) {
   const title = project?.title ?? '';
   const subtitle = project?.subtitle ?? '';
+  const award = project?.award ?? '';
   const mediaType = project?.mediaType ?? 'youtube';
   const videoId = project?.videoId ?? '';
   const orientation = project?.orientation ?? 'wide';
@@ -54,6 +55,13 @@ export function VideoCard({ project = {}, badgeText = '', onSelect }) {
       <div className="video-card__body">
         <h2 className="video-card__title">{title}</h2>
         {subtitle ? <p className="video-card__subtitle">{subtitle}</p> : null}
+
+        {award ? (
+          <div className="video-card__award">
+            <AwardIcon size={14} />
+            <span>{award}</span>
+          </div>
+        ) : null}
 
         {roles.length > 0 ? (
           <ul className="video-card__roles" aria-label="Funções">

@@ -1,5 +1,10 @@
 import { useEffect } from 'react';
-import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from '@icons';
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  ExternalLinkIcon,
+} from '@icons';
 import './ArtworkLightbox.css';
 
 export function ArtworkLightbox({
@@ -101,11 +106,28 @@ export function ArtworkLightbox({
 
         <div className="artwork-lightbox__footer">
           <h2 id="artwork-lightbox-title" className="artwork-lightbox__title">
-            {currentItem.title}
+            {currentItem.title || currentItem.caption || 'Fotografia'}
           </h2>
-          {currentItem.group ? (
-            <span className="artwork-lightbox__group">{currentItem.group}</span>
-          ) : null}
+
+          <div className="artwork-lightbox__meta-right">
+            {currentItem.group ? (
+              <span className="artwork-lightbox__group">
+                {currentItem.group}
+              </span>
+            ) : null}
+
+            {currentItem.permalink ? (
+              <a
+                href={currentItem.permalink}
+                target="_blank"
+                rel="noreferrer"
+                className="artwork-lightbox__permalink"
+              >
+                <span>Ver no Instagram</span>
+                <ExternalLinkIcon size={14} />
+              </a>
+            ) : null}
+          </div>
         </div>
       </div>
     </div>
